@@ -1,8 +1,10 @@
 # ── Lena Settings ─────────────────────────────────────────────────────────────
 
 # ── LLM Backend Configuration ────────────────────────────────────────────────
-# Backends are specified as IP:port or URLs (e.g., "127.0.0.1:5001" or "localhost:8000")
+# Backends are specified as IP:port or URLs (e.g., "127.0.0.1:8080" or "localhost:8000")
 # All backends must speak OpenAI-compatible /v1/chat/completions format.
+# Give the host only. Lena adds /v1/chat/completions herself, so a URL that already
+# ends in /v1 is one /v1 too many. A native Anthropic URL will not work.
 #
 # For each tier, provide:
 #   <tier>_backend: IP:port address
@@ -15,8 +17,8 @@
 #
 # Examples:
 #   Local only: default_backend = "127.0.0.1:8080", default_api_key = "", default_model = ""
-#   API only: default_backend = "api.anthropic.com:443", default_api_key = "sk-...", default_model = "claude-opus-5"
-#   Hybrid (local + API): small_backend = "127.0.0.1:8000" (local), large_backend = "api.anthropic.com:443" (API)
+#   API only: default_backend = "https://api.openai.com", default_api_key = "sk-...", default_model = "gpt-4o"
+#   Hybrid (local + API): small_backend = "127.0.0.1:8000" (local), large_backend = "https://api.openai.com" (API)
 #   Three-tier: small_backend = local, default_backend = local, large_backend = API
 #
 default_backend = 127.0.0.1:8080
@@ -72,6 +74,19 @@ vision_max_px = 1024
 small_threshold = 5000
 large_threshold = 40000
 
+# ── Thinking ────────────────────────────────────────────────────────────────
+# auto  - ordinary chat is left to the model server. Small jobs do not think.
+#         Dream writing does.
+# off   - nothing thinks. Sent as an explicit "no", so it also overrides a
+#         server started with thinking on.
+# on    - everything thinks.
+#
+# Gemma 4 spends the whole reply reasoning and the chat comes back empty
+# ("my language model answered with nothing"). That is the family's chat
+# template, so this ships off. Set it to auto for a server whose own default
+# is what you want. The same switch on llama.cpp is --reasoning off.
+thinking = off
+
 # ── Flask UI port ────────────────────────────────────────────────────────────
 flask_port = 5000
 
@@ -114,7 +129,7 @@ dream_pause_seconds = 0
 log_files = true
 
 # ── Coprocessing ─────────────────────────────────────────────────────────────
-# Default (true) locks the chat box while a dream cycle or bridge is active. Set to false to allow typing during either — bridges and dream cycles are always allowed to run concurrently with each other regardless of this setting; this only controls whether the user is also locked out.
+# Default (true) is single-thread: the chat box is locked while a dream cycle or bridge is active, bridge work and memory writes wait while Lena dreams (and resume when she is done), and a dream does not start in the middle of them. Set to false to run everything concurrently (for setups that can serve several model calls at once). See BRIDGES.md.
 lock_ui_during_processing = true
 
 # ── Recall ───────────────────────────────────────────────────────────────────
@@ -164,3 +179,4 @@ persona_max_blocks_per_cycle = 6
 bridge_email = email_bridge.py
 bridge_file = file_bridge.py
 # bridge_rss = rss_bridge.py
+# bridge_rimworld = rimworld_bridge.py

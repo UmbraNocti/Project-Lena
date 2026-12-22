@@ -1,6 +1,8 @@
 # Setting up Lena
 
-Everything past the README's quick start: models, embeddings, vision, the settings that matter, importing stories, bridges and commands. Every setting lives in `settings.txt`, and each one has a comment explaining it. `!settings` in the chat box opens the file; `!reload` re-reads it without a restart.
+Everything past the README's quick start: models, embeddings, vision, the settings that matter, importing stories, bridges and commands. Every setting lives in `settings.txt`, and each one has a comment explaining it. `!settings` in the chat box opens the file; `!reload` re-reads it without a restart. A new `flask_port`, or a bridge script you just uncommented, needs `!restart`.
+
+The examples below put a short note after the value. A space and then `#` is a comment, so those lines can be pasted as they are.
 
 ---
 
@@ -9,10 +11,12 @@ Everything past the README's quick start: models, embeddings, vision, the settin
 Lena talks to any server with an OpenAI-compatible `/v1/chat/completions` endpoint: llama.cpp, KoboldCPP, Ollama, LM Studio, vLLM, or a hosted API. One backend in the `default` slot is enough. If you have never run a local model, the [Starter Kit](starter_kit/README.md) gets you a working model server and embedding server with start scripts and a step-by-step walkthrough.
 
 ```ini
-default_backend = 127.0.0.1:8080   # IP:port or URL
+default_backend = 127.0.0.1:8080   # IP:port or URL. Host only: Lena adds /v1/chat/completions
 default_api_key =                  # blank for local inference
 default_model =                    # blank if the server already has a model loaded
 ```
+
+llama.cpp can leave `default_model` blank. Ollama and most hosted APIs need it set to the model name. The address is the host only (`https://api.openai.com`, or `127.0.0.1:11434` for Ollama), not a URL that already ends in `/v1`.
 
 There are three slots: `small`, `default` and `large`. Requests are routed by size. Small jobs (gates, classifiers) go to `small` if it's set, big ones (dream writing) go to `large` if it's set, and everything else goes to `default`. The cut-offs are `small_threshold` and `large_threshold`. Leave `small` and `large` blank and everything goes to `default`. This is how you mix a cheap local model for the repetitive calls with a bigger local or API model for the replies.
 
@@ -20,8 +24,10 @@ There are three slots: `small`, `default` and `large`. Requests are routed by si
 
 * **Author's setup:** Gemma 4 26B-A4B (with its vision projector) alone in `default` on a 16 GB P100.
 * **Smallest used day to day:** Qwen3.8-4B. Conversation is good; Director Mode is noticeably weaker at that size.
-* **Benchmarked:** Gemma 4 E4B scored 79.5 of 95 on the story benchmark, more than a standard RAG setup on the 26B (see [docs/BENCHMARK.md](BENCHMARK.md)).
+* **Benchmarked:** Gemma 4 E4B scored 79.5 of 95 on the story benchmark, more than a standard RAG setup on the 26B (see [the benchmark write-up](BENCHMARK.md)).
 * Use a general or instruct model. A model that won't follow instructions makes things up no matter what memory you hand it.
+
+**Thinking models.** Gemma 4 spends its whole reply reasoning and the chat shows "My language model answered with nothing". `thinking = off` sends an explicit "don't think" and overrides a server that was started with reasoning on. `auto` (the code's own fallback when the line is missing) leaves ordinary chat to the server, turns thinking off for small jobs, and on for dream writing. `on` makes every call think.
 
 ## 2. Embedding model (optional, recommended)
 
@@ -64,7 +70,7 @@ dream_pause_seconds = 0            # rest before each of the dream's model calls
 
 `!dream` starts one by hand. On a paid API, turn automatic dreaming off and run it when you choose.
 
-**How long does it take?** Everyday use: minutes, because a dream only folds in what's new. A big import is the expensive case: the first dream over two stories totalling half a million words took about 15 hours of inference on one P100. She's usable the whole time; the dreaming only makes her better (see the curve in [docs/BENCHMARK.md](BENCHMARK.md)).
+**How long does it take?** Everyday use: minutes, because a dream only folds in what's new. A big import is the expensive case: the first dream over two stories totalling half a million words took about 15 hours of inference on one P100. She's usable the whole time; the dreaming only makes her better (see the curve in [the benchmark write-up](BENCHMARK.md)).
 
 **What gets a portrait** is decided by a gate: at least 10 mentions; never a word you've marked as "no" (the `ToGist` column in the `Keywords` table, 0 = never, 1 = always); names pass; other words go through a small classifier. During the dream, a model breaks the uncertain ties ("Biscuit": the dog or the pastry?), once per word (`gist_judge_margin`, 0 turns that off).
 
@@ -98,6 +104,12 @@ A bridge gives Lena another place to exist. It only supplies input (and optional
 
 | Command | Does |
 |---|---|
+| `!help` | lists every command |
+| `!canon` | every canon in memory, with what is in it |
+| `!move <canon> > <canon>` | moves everything remembered in one canon (memories, gists, images, name aliases) into another, merging if it already exists. Story files are not touched: the moved canon becomes remembered past, not story text. Refused while a bridge runs |
+| `!unmove` / `!unmove <n>` | lists the moves that can be undone, newest first, then undoes one. Every move keeps a small revert record (the IDs it moved, in `data/move_reverts/`) for 60 days; the dream cycle deletes older ones. RimWorld retcons leave one too. Anything that changed after the move is left where it is |
+| `!rename <canon> > <new name>` | renames a canon and its story file together. Never merges: if the name is taken, it gets a number. Refused while a bridge runs |
+| `!stories` | opens the `stories` folder in your file browser |
 | `!settings` | opens `settings.txt` in your default editor |
 | `!reload` | re-reads the settings and reports problems |
 | `!restart` | restarts Lena in place (needed for a new port or bridge script) |
@@ -112,7 +124,7 @@ If you'd rather keep no logs, set `log_files = false` in `settings.txt` and `!re
 
 ## 10. The database
 
-`MEM.db` is Lena. Back it up like you'd back up anything you care about. The repository ships it empty. If you start Lena on a database from an older version, she tells you; move it aside and she makes a fresh one. `python3 db_setup.py` creates or checks it by hand. There's no vector database: embeddings live in `MEM.db` next to their memories.
+`MEM.db` is Lena. Back it up like you'd back up anything you care about. The download does not include one. The first start creates an empty database. If you start Lena on a database from an older version, she tells you; move it aside and she makes a fresh one. `python3 db_setup.py` creates or checks it by hand. There's no vector database: embeddings live in `MEM.db` next to their memories.
 
 ## Requirements
 

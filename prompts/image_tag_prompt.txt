@@ -1,0 +1,8 @@
+The user attached an image to their message in the conversation below. Work out what the image shows from what is said, and write a comma-separated list of tags that would help someone find this image again later.
+
+Tag what the image IS, according to what the conversation says about it:
+- who or what it shows, using the exact proper names the conversation uses
+- what kind of image it is (portrait, reference sheet, scene, map, diagram, screenshot)
+- a few concrete things in it that matter to the story
+
+Use only what is said about the image itself, not other topics in the conversation. Even a brief identification ("this is James", "here's a reference of Annie") is enough to tag it: name who it is and what kind of image it is, plus anything else said about it. 4 to 12 tags. Output NONE only if nothing said tells you what the image shows. Output only the comma-separated list.

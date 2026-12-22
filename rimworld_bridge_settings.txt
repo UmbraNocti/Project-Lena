@@ -1,0 +1,26 @@
+# rimworld_bridge.py settings. Start the bridge from the chat box with  !rimworld  (add "listen" for chat only,
+# no automatic journals). Needs  bridge_rimworld = rimworld_bridge.py  in settings.txt.
+host = 127.0.0.1
+port = 5057
+# Who the automatic journal requests are "from" in Lena's memory.
+journal_speaker = RimWorld
+# Journals are written once per game day, when the day ends.
+# Most events in one entry. A fuller day is split into several entries of equal size.
+journal_max_events = 40
+# How many events a split entry shares with the one before it, so no detail of a long day falls between two
+# entries. A second colonist may tell them their own way; the same colonist writes a later entry that looks back.
+journal_overlap_events = 8
+# Every event carries points (from the mod): a death, a big raid, someone joining or leaving, a lost limb or a bad
+# fight 5; a small raid, a fight, a breakdown, a romance 3; a disease, good or bad news 2; most else 1.
+# A day with fewer points than this is not written; its events wait, with their dates, for the next day...
+journal_min_weight = 6
+# ...the bar rises with the colony: this many more points for each colonist beyond journal_free_colonists
+# (more people make more events, not more worth writing about)...
+journal_weight_per_colonist = 1
+journal_free_colonists = 4
+# ...but one event worth this many points is written that night, whatever the day's total...
+journal_major_weight = 5
+# ...but never for more than this many game days. Then one entry looks back over the whole quiet stretch.
+journal_max_quiet_days = 5
+# An answer shorter than this is not written to the story file.
+journal_min_chars = 200

@@ -1,0 +1,7 @@
+The user attached an image to their message in the conversation below. Nothing said names what the image shows, so you are also given a description from someone who looked at the image but does not know the people or the story. Write a comma-separated list of tags that would help someone find this image again later.
+
+- Who it shows, by the names the conversation uses. People often share a picture of what they are talking about without saying so: if the person speaking (the name before "said:") describes themselves or something they are doing, and the description matches what they said, the image shows them, so tag their name. Do the same for anyone or anything else the conversation names that the description clearly matches. Sharing a picture is not describing yourself: when the conversation says nothing the description matches, name no one.
+- What kind of image it is (portrait, reference sheet, scene, map, diagram, screenshot).
+- Two or three things visible in it that matter to what is being talked about: a place, an object, an action. Not colors, hair, eyes or clothing details.
+
+Never take a name from the description unless it is written in the image itself (text, labels). 4 to 10 tags. Output NONE only if the description does not fit anything in the conversation and shows nothing worth finding again. Output only the comma-separated list.

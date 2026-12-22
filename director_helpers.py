@@ -53,7 +53,7 @@ import threading
 from pathlib import Path
 
 import llm_client
-from keyword_utils import ensure_keyword, stem
+from keyword_utils import handles_of, is_name, known_names
 import memory_index
 
 # ── Paths ────────────────────────────────────────────────────────────────────
@@ -82,6 +82,25 @@ STORY_SEPARATOR = "\n\n---\n\n"
 DIRECTOR_TAIL_CHAR_CAP = 20000
 
 DIRECTOR_PACING_LABELS = ("STALLED", "BALANCED", "FAST")
+
+# Scene time resolver labels, ordered shortest span first — the order is
+# load-bearing twice: resolve_scene_time() scans the model's first line in
+# this order, so an answer naming two spans resolves toward LESS time, and
+# MOMENT (index 0) is the failure default. MOMENT means "render the beat as
+# it happens, skip nothing", which is the conservative direction: a wrong
+# MOMENT costs a slightly slow beat, a wrong DAYS costs the user's stated
+# action never appearing on the page at all.
+DIRECTOR_TIME_LABELS = ("MOMENT", "MINUTES", "HOURS", "DAYS")
+DIRECTOR_TIME_FALLBACK_NOTE = "This beat covers only the moment it takes to happen."
+
+# How much of the raw story tail the time resolver sees. Deliberately far
+# smaller than DIRECTOR_TAIL_CHAR_CAP, which resolve_action inherits: judging
+# a duration needs only immediate grounding (where they are, what they were
+# just doing), while adjudicating an outcome benefits from the whole block.
+# This one runs on SCENE, the default branch, so it runs on the most common
+# turn — and with small_backend unset it is a full default-tier call, so the
+# prefill it avoids is the real saving.
+DIRECTOR_TIME_CONTEXT_CHARS = 4000
 
 # unclear/failed classification -> bounded, not full authority
 DIRECTOR_FALLBACK_TYPE = "SCENE"
@@ -332,12 +351,18 @@ def classify_director_command(user_message):
     return action
 
 
-def format_dialogue(user_message, story_context):
+def format_dialogue(user_message, story_context, speaking_as=None):
     """
     Formatter for DIALOGUE branch — takes raw user input and formats it to
     match the established POV, voice, and attribution style of the story.
     Returns just the formatted dialogue line(s), ready to be prepended to
     the generation call's response.
+
+    speaking_as: the character whose turn this is. The formatter turns "I lean
+    on the bar" into the story's person and tense, so it has to be told who "I"
+    is; left to guess from the story context, it handed the player's actions to
+    whoever the scene was about ("I grab her foot" -> "Annie grabbed Greta's
+    foot", 2026-11-22). The code supplies the name; the model only renders.
     """
     prompt = load_prompt_file("director_dialogue_formatter.txt")
     if not prompt:
@@ -347,12 +372,26 @@ def format_dialogue(user_message, story_context):
     try:
         formatted = llm_client.get_completion(
             system_prompt=prompt,
-            user_text=f"Story context:\n{story_context}\n\nRaw input to format:\n{user_message}",
+            user_text=(f"Story context:\n{story_context}\n\n"
+                       + (f"User's character: {speaking_as} (\"I\", \"me\" and \"my\" mean {speaking_as})\n\n" if speaking_as else "")
+                       + f"Raw input to format:\n{user_message}"),
             max_tokens=200,
             temperature=0.0,
             timeout=30,
+            # Rewriting one line into the story's voice is mechanical work, and a
+            # 200-token budget is no place for a reasoning preamble: a thinking
+            # model spends the whole budget and answers with nothing. "small"
+            # pins thinking off (the backend falls back to default if no small
+            # tier is configured, but thinking stays off either way).
+            preferred_tier="small",
         ).strip()
         print(f"[DIRECTOR] Formatted dialogue: {formatted!r}")
+        if not formatted:
+            # An empty answer would be prepended to the draft as a blank gap
+            # above the generated prose. The bare quote is wrong-voiced but
+            # visible, which is the better of the two failures.
+            print("[DIRECTOR] Dialogue formatter returned nothing, using bare quote fallback.")
+            return f"\"{user_message}\""
         return formatted
     except Exception as e:
         print(f"[DIRECTOR] Dialogue formatting failed ({e}), using bare quote fallback.")
@@ -420,10 +459,8 @@ def _classify_via_llm_tree(user_message, speaking_as):
         print("[DIRECTOR] Q1 prompt missing, treating as CHARACTER -> continuing to Q2")
         q1_answer = "CHARACTER"
     else:
-        if len(user_message) > 200:
-            q1_answer = _ask_classifier_question(q1_prompt, f"Current character: {speaking_as}\n\nInput: {user_message}", ["CHARACTER", "AUTHOR"], "Q1 (character or author)", preferred_tier="small")
-        else:
-            q1_answer = "CHARACTER"
+        # SCRATCH: always asked (was: only when len > 200, so short direction like "Continue." could never reach it)
+        q1_answer = _ask_classifier_question(q1_prompt, f"Current character: {speaking_as}\n\nInput: {user_message}", ["CHARACTER", "AUTHOR"], "Q1 (character or author)", preferred_tier="small")
     if q1_answer == "AUTHOR":
         print(f"[DIRECTOR] Classification complete: DIRECTION")
         return "DIRECTION"
@@ -561,6 +598,67 @@ def resolve_action(user_message, speaking_as, context_blob):
         return "UNCONTESTED", "The action proceeds without further complication."
 
 
+def resolve_scene_time(user_message, context_blob):
+    """
+    Sibling of resolve_action for the SCENE branch — judges how much in-world
+    time this beat should cover, so the generation prompt knows whether it is
+    rendering a moment in real time or compressing a span.
+
+    SCENE is the default branch, not an error path, so this runs on the most
+    common turn in Director Mode. Everything about it is therefore advisory
+    and per-turn: the label is consumed by exactly one generation call and
+    nothing is written anywhere. There is no story clock in this project (see
+    the note at the temporal-anchor call site in controller.py — story time is
+    not wall-clock time) and this does not introduce one. Same shape as the
+    pacing note, which is also an unpersisted advisory string.
+
+    Deliberately not a straight copy of resolve_action, in two places:
+      - No speaking_as and no pronoun scrub. strip_pronouns_to_name() exists
+        so the adjudicator cannot tell which side is the player and tilt an
+        outcome; a duration has no side to favour, and the scrub only makes
+        the input read worse ("my" -> "James's").
+      - The label is matched as a substring of the first line, scanned in
+        DIRECTOR_TIME_LABELS order, so "MOMENT - he sits down" parses instead
+        of falling through to the default, and an answer naming two spans
+        resolves to the shorter one.
+
+    Defaults to MOMENT on every failure — missing prompt, empty output,
+    unrecognised label, exception. MOMENT skips nothing, so an infrastructure
+    hiccup can never make the user's stated action vanish off the page, which
+    is the failure this whole branch exists to prevent.
+    """
+    prompt = load_prompt_file("scene_time_resolver.txt")
+    if not prompt:
+        return DIRECTOR_TIME_LABELS[0], DIRECTOR_TIME_FALLBACK_NOTE
+    try:
+        raw = llm_client.get_completion(
+            system_prompt=prompt,
+            user_text=f"{context_blob}\n\nProposed beat: {user_message}",
+            max_tokens=80,
+            temperature=0.2,
+            timeout=60,
+            preferred_tier="small",
+        ).strip()
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        if not lines:
+            raise ValueError("empty time resolver output")
+        first = lines[0].upper()
+        label = next((lb for lb in DIRECTOR_TIME_LABELS if lb in first), None)
+        if label is None:
+            print(f"[DIRECTOR] Scene time resolver unparseable ({raw!r}), defaulting to MOMENT.")
+            return DIRECTOR_TIME_LABELS[0], DIRECTOR_TIME_FALLBACK_NOTE
+        if len(lines) > 1:
+            justification = " ".join(lines[1:])
+        else:
+            # Label and sentence came back on one line — keep the sentence.
+            justification = re.sub(rf"^\W*{label}\W*", "", lines[0], flags=re.IGNORECASE).strip()
+        print(f"[DIRECTOR] Scene time resolver gate -> {label} ({justification!r})")
+        return label, justification
+    except Exception as e:
+        print(f"[DIRECTOR] Scene time resolver failed, defaulting to MOMENT: {e}")
+        return DIRECTOR_TIME_LABELS[0], DIRECTOR_TIME_FALLBACK_NOTE
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # Dossier system — automatic per-turn maintenance pass (design doc §5)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -673,6 +771,112 @@ def find_gist_mem_ref(conn, name, canon=None):
         print(f"[DOSSIER] Canon {canon!r} has no memories seeded yet — no gist can match.")
         return None
     return memory_index.gist_with_handles(conn, {name}, cid)
+
+
+def entity_handle(conn, name, canon=None):
+    """
+    The ONE handle an entity's gist is filed under, from a free-text name — the single
+    place that conversion happens, so every path agrees on it.
+
+    This exists because handles are case-carrying: keyword_utils stores a name upper
+    case and a common word as a lower-case stem, and Keywords.Key is compared with
+    SQLite's default binary collation. Looking a gist up by the raw spelling an LLM (or
+    a person) typed therefore misses its own gist on nothing but case — "Skye" never
+    finds the gist tagged SKYE — and the caller, finding nothing, founds a second gist
+    and a second dossier for a character who already had both. That is exactly what
+    happened on 2026-11-11: four SKYE gists, two GRETA, two ANNIE, all four of them
+    tagged with the same handle, every one of them founded by a lookup that spelled the
+    name the way the prose did. 'C' was the only one spared, because 'C'.upper() == 'C'.
+
+    Order:
+      1. An exact Keywords row for the name as typed, or upper-cased. A handle already
+         on file is where this entity's memories are actually tagged, whatever shape it
+         has — including a short name like 'C' that handles_of would drop as noise.
+      2. Otherwise read the name the way every other text is read (handles_of). A
+         multi-word "James Keaton" gives several handles, and the one that wins is the
+         name carrying the most memories IN THIS CANON — the name that canon actually
+         calls him by. Counting per canon matters: JAMES has 3267 mentions in canon 2
+         and 52 in canon 7, and they are not the same man. Without this step the whole
+         name would be upper-cased into the junk handle 'JAMES KEATON', which no text
+         would ever tag and no recall would ever reach.
+      3. No name-shaped handle on file: the first name-shaped handle derived, then the
+         first handle of any shape — something to found a gist under.
+      4. Nothing usable (a name under three characters that is not yet on file, which
+         handles_of drops as noise): the upper-cased name, which is what
+         create_stub_gist would have made anyway. This is the path 'C' takes.
+
+    Returns "" only for an empty name. Deterministic; no LLM, no writes.
+    """
+    name = (name or "").strip()
+    if not name:
+        return ""
+
+    def on_file(key):
+        return bool(conn.execute("SELECT 1 FROM Keywords WHERE Key = ?", (key,)).fetchone())
+
+    for candidate in (name.upper(), name):
+        if on_file(candidate):
+            return candidate
+
+    derived = handles_of(name, known_names(conn))
+    names = [h for h in derived if is_name(h)]
+    on_file_names = [h for h in names if on_file(h)]
+    if on_file_names:
+        if len(on_file_names) == 1:
+            return on_file_names[0]
+        cid = memory_index.canon_id(conn, canon)
+        q = ",".join("?" * len(on_file_names))
+        counts = dict(conn.execute(
+            f"SELECT k.Key, COUNT(*) FROM Nodes n JOIN Keywords k ON k.KeyID = n.KeyID "
+            f"JOIN Memory m ON m.MemRef = n.MemID WHERE k.Key IN ({q}) AND m.CanonID IS ? GROUP BY k.Key",
+            (*on_file_names, cid)).fetchall())
+        # ties broken by the order handles_of gave, so the result never depends on dict order
+        return max(on_file_names, key=lambda h: (counts.get(h, 0), -on_file_names.index(h)))
+    if names:
+        return names[0]
+    return derived[0] if derived else name.upper()
+
+
+def find_entity_gist_mem_ref(conn, handle, canon=None):
+    """
+    The MemRef of this entity's gist in `canon`, or None — the lookup to use before
+    founding anything, because a false None here costs a duplicate gist and dossier.
+
+    Two steps. First the strict one, find_gist_mem_ref: a gist whose handle set is
+    EXACTLY {handle}, which is how both creation paths tag one. Then, if that misses, a
+    gist in this canon that merely CARRIES this handle and already has a Dossiers row.
+    That second step is the safety net for a gist that has since picked up a second
+    handle — the dream's alias folding can do that — where the strict set match would
+    quietly fail and hand the caller a licence to found a rival.
+
+    A gist with a dossier and this handle on it is this entity's gist; reusing it is
+    always better than founding a second one, because a duplicate is invisible until
+    you go looking and splits the character's record in half.
+
+    `handle` must already be a handle (see entity_handle), not a raw name.
+    """
+    if not handle:
+        return None
+    mem_ref = find_gist_mem_ref(conn, handle, canon)
+    if mem_ref is not None:
+        return mem_ref
+    cid = memory_index.canon_id(conn, canon)
+    if memory_index.canon_key(canon) and cid is None:
+        return None
+    row = conn.execute(
+        "SELECT m.MemRef FROM Memory m "
+        "JOIN Nodes n ON n.MemID = m.MemRef "
+        "JOIN Keywords k ON k.KeyID = n.KeyID "
+        "JOIN Dossiers d ON d.MemRef = m.MemRef "
+        "WHERE k.Key = ? AND m.CanonID IS ? AND m.RecallCount < 0 "
+        "ORDER BY m.OriginTime DESC LIMIT 1",
+        (handle, cid),
+    ).fetchone()
+    if row:
+        print(f"[DOSSIER] Gist for {handle!r} found by dossier (MemRef={row[0]}) — its handle set is no longer "
+              f"exactly {{{handle}}}, reusing it rather than founding a duplicate.")
+        return row[0]
+    return None
 
 
 def create_stub_gist(name, essentials_text, canon=None):
@@ -895,8 +1099,8 @@ def run_dossier_maintenance_pass(dossiers_pulled, committed_text, canon=None):
 
     canon: now used by the new-entity step (steps 4-5) below, to make
     sure a gist founded here gets tagged into the right canon partition
-    and to make sure find_gist_mem_ref doesn't return a same-named gist
-    from a different canon. dossiers_pulled itself needs no canon
+    and to make sure find_entity_gist_mem_ref doesn't return a same-named
+    gist from a different canon. dossiers_pulled itself needs no canon
     filtering here — recall() already applied the canon hard-gate before
     those records were ever pulled, so anything in the list is already
     canon-correct.
@@ -911,20 +1115,41 @@ def run_dossier_maintenance_pass(dossiers_pulled, committed_text, canon=None):
         )
 
     # Steps 4-5: scan for newly-introduced entities and give each a dossier.
-    already_seen = {r["full_name"] for r in (dossiers_pulled or [])}
+    #
+    # Three separate guards against founding a second gist for a character who already
+    # has one, because each catches a different near-miss and all three have fired:
+    #   - names are compared case-folded. The scan names an entity as the prose spells
+    #     it ("Skye"); a dossier records it as the button wrote it ("SKYE"). A raw ==
+    #     let "Skye" past a list that already held "SKYE".
+    #   - the lookup goes through entity_handle, so the name is converted to the handle
+    #     its memories are actually tagged with before anything is searched for. This
+    #     is the root fix: the old call passed the raw spelling straight into a
+    #     case-sensitive keyword match, so a mixed-case name could never find its own
+    #     gist and founded a fresh one on every turn it was mentioned.
+    #   - resolved MemRefs are remembered within the pass, so two spellings of one
+    #     character ("Skye", "the bird") that land on the same gist are reasoned over
+    #     once, not twice.
+    already_seen = {(r["full_name"] or "").strip().upper() for r in (dossiers_pulled or [])}
+    handled_refs = {r["mem_ref"] for r in (dossiers_pulled or [])}
     for name in scan_for_new_dossier_entities(committed_text):
-        if name in already_seen:
+        if name.strip().upper() in already_seen:
             continue  # already handled in the loop above this same pass
+        already_seen.add(name.strip().upper())
         conn = get_connection()
-        mem_ref = find_gist_mem_ref(conn, name, canon)
+        handle = entity_handle(conn, name, canon)
+        mem_ref = find_entity_gist_mem_ref(conn, handle, canon)
         conn.close()
         if mem_ref is None:
             essentials = generate_stub_gist_text(name, committed_text)
-            mem_ref = create_stub_gist(name, essentials, canon)
+            mem_ref = create_stub_gist(handle, essentials, canon)
+        elif mem_ref in handled_refs:
+            print(f"[DOSSIER] {name!r} resolves to MemRef {mem_ref}, already handled this pass — skipping.")
+            continue
+        handled_refs.add(mem_ref)
         ensure_dossier_shell(mem_ref, name)
         snapshot = get_dossier_snapshot(mem_ref)
         if snapshot:
-            process_dossier_reasoning(mem_ref, name, snapshot, committed_text)
+            process_dossier_reasoning(mem_ref, snapshot["full_name"] or name, snapshot, committed_text)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -972,7 +1197,7 @@ def fetch_memory_texts_for_keyword(conn, name, canon=None):
     oldest first. Only meaningful in the no-gist-yet branch of
     create_or_update_dossier_on_demand — by construction every row found
     here is factual (RecallCount >= 0), since a derived one would already
-    have been caught by find_gist_mem_ref.
+    have been caught by find_entity_gist_mem_ref.
 
     canon: same lock as recall — only memories of that canon (open memory
     when blank), so a gist founded on demand is never synthesized from a
@@ -1120,9 +1345,8 @@ def create_or_update_dossier_on_demand(name, canon=None, progress=None):
     say = progress or (lambda msg: None)
     name = name.upper()
     conn = get_connection()
-    # the handle the name is filed under: the name itself (upper case) if it is one, else the word's stem
-    handle = name if conn.execute("SELECT 1 FROM Keywords WHERE Key = ?", (name,)).fetchone() else stem(name)
-    if not conn.execute("SELECT KeyID FROM Keywords WHERE Key = ?", (handle,)).fetchone():
+    handle = entity_handle(conn, name, canon)   # the handle this name's memories are tagged with
+    if not handle or not conn.execute("SELECT KeyID FROM Keywords WHERE Key = ?", (handle,)).fetchone():
         conn.close()
         print(f"[DOSSIER] On-demand request for {name!r} — no memories found, aborting.")
         return {"status": "aborted", "reason": f"No memories found on {name!r} — go discuss them in chat first."}
@@ -1130,14 +1354,14 @@ def create_or_update_dossier_on_demand(name, canon=None, progress=None):
     if memory_index.canon_key(canon) and cid is None:
         conn.close()
         return {"status": "aborted", "reason": f"Nothing has been written in the canon {canon!r} yet."}
-    founded_gist = find_gist_mem_ref(conn, handle, canon) is None
+    founded_gist = find_entity_gist_mem_ref(conn, handle, canon) is None
 
     say(f"Rebuilding {name.title()}'s gist from their memories...")
     gist_prompt = dream.load_prompt(dream.DREAM_GIST_PROMPT_FILE)
     rebuilt = dream.derive_gist(conn, {handle}, gist_prompt, label=f"Dossier button gist ({name})", cid=cid,
                                 canon_label=memory_index.canon_name(conn, cid) if cid is not None else "",
                                 from_scratch=True)
-    mem_ref = find_gist_mem_ref(conn, handle, canon)
+    mem_ref = find_entity_gist_mem_ref(conn, handle, canon)
     if mem_ref is None:
         # Fewer memories than the dream's founding floor: a stub gist from what there is.
         memory_texts = fetch_memory_texts_for_keyword(conn, handle, canon)

@@ -118,6 +118,11 @@ TABLES = {
         Klass TEXT NOT NULL, Feature TEXT NOT NULL, FeatureCount INTEGER NOT NULL, PRIMARY KEY (Klass, Feature))""",
     "DirectorInputModelMeta": """CREATE TABLE DirectorInputModelMeta (
         Klass TEXT PRIMARY KEY, DocCount INTEGER NOT NULL, TotalFeatureCount INTEGER NOT NULL, VocabSize INTEGER NOT NULL)""",
+    # One row per dream cycle: when it started, when it finished (NULL while running or if it crashed, 0 when it was
+    # stopped), and how many of its passes completed. "When did she last dream" is read from here (dream.py).
+    "DreamRuns": """CREATE TABLE DreamRuns (
+        RunID INTEGER PRIMARY KEY AUTOINCREMENT, StartedAt INTEGER NOT NULL, FinishedAt INTEGER,
+        Stage INTEGER NOT NULL DEFAULT 0)""",
 }
 INDEXES = [
 
@@ -137,8 +142,12 @@ DEFAULT_DIRECTOR_COMMANDS = {
                "commit it", "commit that", "approved", "approve", "accept", "accepted", "keep it", "keep that", "ship it", "lock it in",
                "lock it", "finalize", "finalize it", "that is good", "thats good", "thats perfect", "thats it", "good to go", "all good",
                "its good", "i like it", "love it", "yes", "yep", "ok", "okay", "next"],
-    "RETRY": ["try again", "start over", "scrap that", "scrap it", "redo that", "redo it", "undo", "undo that", "discard", "discard it",
-              "discard that", "throw it out", "throw that out", "never mind", "nevermind", "restart", "from scratch", "start again"],
+    # The gate matches the whole message, so every way of saying a thing needs its own
+    # row: "undo" alone was here but "undo it" was not, and fell through to a revision.
+    "RETRY": ["try again", "start over", "scrap that", "scrap it", "redo", "redo that", "redo it", "redo this",
+              "undo", "undo it", "undo that", "undo this", "retry", "retry it", "retry that", "discard", "discard it",
+              "discard that", "throw it out", "throw that out", "never mind", "nevermind", "restart", "from scratch",
+              "start again", "again", "do it again", "do over", "scrap this", "toss it", "drop it", "forget it"],
 }
 
 
@@ -150,7 +159,7 @@ REQUIRED_COLUMNS = {"Speakers": ["Kind"], "Memory": ["PartnerID", "CanonID"]}
 
 
 # Tables a database may lack and still be upgraded in place by _upgrade (anything else missing means too old).
-ADDED_LATER = {"GistableModel", "GistableModelMeta", "Aliases"}
+ADDED_LATER = {"GistableModel", "GistableModelMeta", "Aliases", "DreamRuns"}
 
 
 class OutdatedDatabase(Exception):
@@ -204,6 +213,9 @@ def _upgrade(conn, report):
         conn.execute(TABLES["Aliases"])
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_aliases_scope ON Aliases(IFNULL(CanonID, 0), KeyID)")
         report.append("Aliases table added")
+    if "DreamRuns" not in have:
+        conn.execute(TABLES["DreamRuns"])
+        report.append("DreamRuns table added")
     if "ToGist" not in {r[1] for r in conn.execute("PRAGMA table_info(Keywords)")}:
         conn.execute("ALTER TABLE Keywords ADD COLUMN ToGist INTEGER")
         report.append("Keywords.ToGist added")

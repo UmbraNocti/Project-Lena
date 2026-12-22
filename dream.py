@@ -24,12 +24,14 @@ Run on demand or via shell script on a schedule.
 Consolidation passes, in order:
 
   Pass 1 - Temporal:
-    Watermark = MAX(OriginTime) WHERE RecallCount < 0
-    Pulls ALL memories (factual and derived) newer than watermark.
-    Groups by canon first (open memories form their own group), then by
-    time window, and gives each summary its group's canon. Hard facts and derived are equal here —
-    anchor is time, not type. Produces episodic summaries.
-    UNCHANGED from the prior design.
+    Watermark = the start of the last dream that finished Pass 1 (get_temporal_watermark).
+    Clusters only FACTUAL memories (RecallCount >= 0) newer than the watermark and not dated in
+    the future. Derived rows never enter Pass 1: the watermark is a dream's start, so everything
+    the previous dream wrote (its summaries and gists) is newer than it, and folding those back in
+    made every cycle re-summarise its own output (and compound RecallCount until it overflowed).
+    A future-dated memory waits until real time reaches it, or it would be re-summarised every
+    cycle. Groups by canon first (open memories form their own group), then by time window, and
+    gives each summary its group's canon. Produces episodic summaries.
 
   Pass 2 - Embeddings:
     Embeds every memory that has no embedding yet (new derived memories from
@@ -156,6 +158,7 @@ MIN_CLUSTER_SIZE     = 2      # minimum memories to bother deriving (temporal pa
 TEMPORAL_WINDOW_HRS  = 2      # hours that define a time session
 SUB_CHUNK_SIZE        = 20    # max memories per derived-memory chunk within one temporal cluster
 SUB_CHUNK_OVERLAP_PCT = 0.10  # fraction of chunk_size shared with the next chunk, for narrative continuity
+DERIVED_WEIGHT_CAP    = 10**9 # |RecallCount| ceiling for a derived row (only its sign is read; SQLite INTEGER is 64-bit)
 
 IMAGE_DESCRIBE_BATCH_LIMIT = 10  # max images described per dream cycle (Pass 6)
 # What may found a gist, and how much source text one gist call takes, are settings (gist_min_mentions, gist_prior,
@@ -275,18 +278,78 @@ def get_connection():
     return conn
 
 
+# How far ahead of the clock a date may be and still count (time zones, travel). A derived memory dated further
+# ahead than this is invalid (a merged test corpus left some dated a week ahead) and is ignored below.
+FUTURE_TOLERANCE_SECONDS = 24 * 3600
+
+
 def get_temporal_watermark(conn):
     """
-    Returns the OriginTime of the most recent derived memory (temporal
-    summary OR symbolic gist — any RecallCount < 0 row). If none exist
-    yet, returns 0 (process everything).
+    When Lena last dreamed: the start of the most recent dream cycle that finished Pass 1 (DreamRuns). Its start,
+    not its end, so anything written while it ran (a bridge in concurrent mode, a dossier-button gist) is newer
+    than the watermark and is consolidated next time. Returns 0 (process everything) when nothing qualifies.
+
+    Fallback for a database with no recorded dream yet: the OriginTime of the newest derived memory (temporal
+    summary or gist, RecallCount < 0), ignoring any dated more than FUTURE_TOLERANCE_SECONDS ahead.
     """
+    try:
+        row = conn.execute("SELECT StartedAt FROM DreamRuns WHERE Stage >= 1 ORDER BY StartedAt DESC LIMIT 1").fetchone()
+        if row and row[0] is not None:
+            return row[0]
+    except sqlite3.OperationalError:
+        pass                                            # no DreamRuns table: a database db_setup has not upgraded
     cursor = conn.execute(
-        "SELECT MAX(OriginTime) FROM Memory WHERE RecallCount < 0"
+        "SELECT MAX(OriginTime) FROM Memory WHERE RecallCount < 0 AND OriginTime <= ?",
         # Remember that <0 equals a derived memory
+        (int(time.time()) + FUTURE_TOLERANCE_SECONDS,)
     )
     row = cursor.fetchone()
     return row[0] if row and row[0] is not None else 0
+
+
+def _run_record_start():
+    """Opens this cycle's DreamRuns row (Stage 0, FinishedAt NULL). Returns its RunID, or None without the table."""
+    try:
+        conn = get_connection()
+        try:
+            cur = conn.execute("INSERT INTO DreamRuns (StartedAt, FinishedAt, Stage) VALUES (?, NULL, 0)", (int(time.time()),))
+            conn.commit()
+            return cur.lastrowid
+        finally:
+            conn.close()
+    except sqlite3.Error as e:
+        print(f"[DREAM][WARNING] Dream run not recorded: {e}")
+        return None
+
+
+def _run_record_stage(run_id, stage):
+    """Marks a pass of this cycle as completed (Stage = the pass number; a skipped pass still counts as passed)."""
+    if run_id is None:
+        return
+    try:
+        conn = get_connection()
+        try:
+            conn.execute("UPDATE DreamRuns SET Stage = MAX(Stage, ?) WHERE RunID = ?", (stage, run_id))
+            conn.commit()
+        finally:
+            conn.close()
+    except sqlite3.Error as e:
+        print(f"[DREAM][WARNING] Dream run stage not recorded: {e}")
+
+
+def _run_record_end(run_id, completed):
+    """Closes this cycle's row: FinishedAt = now when it reached the end, 0 when it was stopped."""
+    if run_id is None:
+        return
+    try:
+        conn = get_connection()
+        try:
+            conn.execute("UPDATE DreamRuns SET FinishedAt = ? WHERE RunID = ?", (int(time.time()) if completed else 0, run_id))
+            conn.commit()
+        finally:
+            conn.close()
+    except sqlite3.Error as e:
+        print(f"[DREAM][WARNING] Dream run end not recorded: {e}")
 
 
 def should_run_dream(min_interval_seconds, min_new_memories):
@@ -330,10 +393,9 @@ def should_run_dream(min_interval_seconds, min_new_memories):
 def fetch_memories_since(conn, since_timestamp):
     """
     Fetch ALL memories (factual and derived) newer than since_timestamp.
-    Used for the temporal pass — type doesn't matter, time is the anchor.
-    Pass 3 and Pass 4 both derive their scoping sets from this same list
-    rather than re-querying, since it's already a full, keyword-attached
-    snapshot of everything touched since the last dream cycle.
+    Pass 3 and Pass 4 derive their scoping sets from this full list (a gist
+    may take in derived memories); Pass 1 clusters only its factual part,
+    see temporal_sources().
     """
     cursor = conn.execute("""
         SELECT m.MemRef, m.Memory, m.OriginTime, m.RecallCount, m.CanonID, m.SpeakerID
@@ -342,6 +404,21 @@ def fetch_memories_since(conn, since_timestamp):
         ORDER BY m.OriginTime ASC
     """, (since_timestamp,))
     return _attach_keywords(conn, cursor.fetchall())
+
+
+def temporal_sources(memories, now=None):
+    """
+    What Pass 1 may cluster: factual memories only (never a summary or gist, so a cycle cannot
+    re-summarise its own output), and none dated in the future (it would be newer than every
+    watermark and be summarised again each cycle; it waits until real time reaches it).
+    """
+    now = int(time.time()) if now is None else now
+    return [m for m in memories if not m["is_derived"] and m["origin_time"] <= now]
+
+
+def capped_weight(source_recall_sum):
+    """A derived row's RecallCount: minus its sources' weight, capped so it can never overflow SQLite's INTEGER."""
+    return -min(DERIVED_WEIGHT_CAP, max(1, source_recall_sum))
 
 
 def _attach_keywords(conn, rows):
@@ -377,7 +454,7 @@ def write_derived_memory(conn, memory_text, keywords, source_recall_sum, cid=Non
     if not keywords:
         return None
     origin_time  = int(time.time())
-    recall_count = -(max(1, source_recall_sum))
+    recall_count = capped_weight(source_recall_sum)
     try:
         cursor = conn.execute(
             "INSERT INTO Memory (OriginTime, Memory, RecallCount, CanonID) VALUES (?, ?, ?, ?)",
@@ -398,7 +475,7 @@ def update_derived_memory(conn, mem_ref, memory_text, keywords, source_recall_su
     Update an existing gist in place: text, OriginTime, RecallCount, and its tags (exactly `keywords`, what it is about).
     """
     origin_time  = int(time.time())
-    recall_count = -(max(1, source_recall_sum))
+    recall_count = capped_weight(source_recall_sum)
     try:
         conn.execute("""
             UPDATE Memory
@@ -1073,6 +1150,7 @@ def run(stop_event=None):
         print("[DREAM][ERROR] Default inference backend not reachable. Aborting.")
         return
 
+    run_id = _run_record_start()
     conn = get_connection()
 
     # ── Pass 1: Temporal ──────────────────────────────────────────────────────
@@ -1083,9 +1161,10 @@ def run(stop_event=None):
     print(f"[DREAM] Watermark: {watermark_str}")
 
     recent = fetch_memories_since(conn, watermark)
-    print(f"[DREAM] Memories since watermark: {len(recent)}")
+    factual = temporal_sources(recent)
+    print(f"[DREAM] Memories since watermark: {len(recent)} ({len(factual)} factual, clustered by Pass 1)")
 
-    t_clusters = canon_temporal_clusters(recent)
+    t_clusters = canon_temporal_clusters(factual)
     print(f"[DREAM] Temporal clusters found: {len(t_clusters)} "
           f"({sum(1 for c, _ in t_clusters if c)} inside a canon)")
 
@@ -1108,6 +1187,8 @@ def run(stop_event=None):
             print(f"\n[DREAM] Processing {label}")
             derive_temporal_cluster(conn, chunk, derive_prompt, label=label, cid=cluster_canon)
 
+    _run_record_stage(run_id, 1)
+
     # ── Pass 2: Embeddings ───────────────────────────────────────────────────
     # Everything without an embedding gets one: Pass 1's new derived memories,
     # seeds the embedder missed, everything after an embedding model change.
@@ -1123,10 +1204,13 @@ def run(stop_event=None):
     print(f"[DREAM] Pass 2 complete — {embedded} memories embedded"
           + (f", {left} still without one (embedder off or unreachable)" if left else ""))
 
+    _run_record_stage(run_id, 2)
+
     # Pass 1 and Pass 2 always run to completion (see module docstring) — the
     # only checkpoint is here, before committing to the more expensive passes.
     if stop_requested(stop_event):
         conn.close()
+        _run_record_end(run_id, completed=False)
         print(f"\n[DREAM] Stop requested after Pass 2 — cycle ending early "
               f"(Pass 3-7 skipped this run) — "
               f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -1168,10 +1252,13 @@ def run(stop_event=None):
 
     if stop_requested(stop_event):
         conn.close()
+        _run_record_end(run_id, completed=False)
         print(f"\n[DREAM] Stop requested — cycle ending early after Pass 3 "
               f"(Pass 4/5 skipped this run) — "
               f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         return
+
+    _run_record_stage(run_id, 3)
 
     # ── Pass 4: Canon-locked symbol gists ────────────────────────────────────
     print("\n[DREAM] Pass 4 — Canon symbol gists")
@@ -1201,10 +1288,13 @@ def run(stop_event=None):
 
     if stop_requested(stop_event):
         conn.close()
+        _run_record_end(run_id, completed=False)
         print(f"\n[DREAM] Stop requested — cycle ending early after Pass 4 "
               f"(Pass 5 skipped this run) — "
               f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         return
+
+    _run_record_stage(run_id, 4)
 
     # ── Pass 5: Gist compression ─────────────────────────────────────────────
     # Full sweep of every gist in the DB, not just what Pass 3/4 touched
@@ -1231,6 +1321,9 @@ def run(stop_event=None):
           f"{compressed_count} gists compressed "
           f"(threshold={GIST_COMPRESS_THRESHOLD_CHARS} chars)")
 
+    if not stopped_early:
+        _run_record_stage(run_id, 5)
+
     # ── Aliases: names that are the same subject say so in their gists ───────
     print("\n[DREAM] Aliases")
     print(f"[DREAM] Aliases complete — {annotate_aliases(conn)} gists updated")
@@ -1248,10 +1341,12 @@ def run(stop_event=None):
             print(f"[DREAM] Pass 6 complete — {described} images described")
         except Exception as e:
             print(f"[DREAM][WARNING] Pass 6 skipped: {e}")
+        _run_record_stage(run_id, 6)                    # a skipped Pass 6 (no vision) still counts as passed
 
     # ── Pass 7: Person gists and dossiers ────────────────────────────────────
     # One gist and one dossier per conversation partner per canon (and open
     # chat), rewritten from their new statements there. See persona.py.
+    reached_end = False
     if not stopped_early and not stop_requested(stop_event):
         print("\n[DREAM] Pass 7 — Person gists and dossiers")
         try:
@@ -1260,8 +1355,12 @@ def run(stop_event=None):
             print(f"[DREAM] Pass 7 complete — {blocks} person-gist update(s)")
         except Exception as e:
             print(f"[DREAM][WARNING] Pass 7 skipped: {e}")
+        if not stop_requested(stop_event):
+            _run_record_stage(run_id, 7)
+            reached_end = True
 
     conn.close()
+    _run_record_end(run_id, completed=reached_end)
     print(f"\n[DREAM] Dream cycle {'stopped early' if stopped_early else 'complete'} — "
           f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 

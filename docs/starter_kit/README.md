@@ -11,7 +11,7 @@ You need three things: **llama.cpp** (the program that runs the model), **a mode
 | | Gemma 4 26B-A4B | Gemma 4 E4B |
 |---|---|---|
 | For | A graphics card with **16 GB** of memory | **Almost anything**, including no graphics card |
-| Feels like | The author's daily driver: fast, answers well, sees images, thinks before answering | Small and quick (about 38 words/s on a GTX 1070); slow but usable on a CPU; sees images |
+| Feels like | The author's daily driver: fast, answers well, sees images | Small and quick (about 38 words/s on a GTX 1070); slow but usable on a CPU; sees images |
 | Download | about 15.3 GB | about 6.3 GB |
 | Script | `start_gemma26b` | `start_gemma_e4b` |
 
@@ -103,7 +103,8 @@ run `python db_setup.py --embed` once in her folder so the old memories get embe
 - **"address already in use".** That model (or another program) is already running on that port.
 - **macOS says the program can't be opened.** Run `xattr -dr com.apple.quarantine llama.cpp` in this folder,
   or install with `brew install llama.cpp` instead.
-- **Thinking.** The 26B thinks before it answers by default; the E4B doesn't. To change that, add
-  `--reasoning off` (or `--reasoning on`) to the end of the `llama-server` line in the script.
+- **Thinking.** `settings.txt` ships with `thinking = off`. Gemma 4 otherwise spends the whole reply
+  reasoning and Lena shows "My language model answered with nothing". Set `thinking = auto` (or `on`)
+  if you want it to reason. You can also add `--reasoning off` or `--reasoning on` to the `llama-server` line.
 - **Changing things.** Every script lists its settings in one `llama-server` line. `-c` is how much text the
   model can hold at once (Lena needs at least about 12,000), `--port` is where Lena finds it.

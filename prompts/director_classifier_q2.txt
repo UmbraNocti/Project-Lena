@@ -1,5 +1,9 @@
-You are a text classifier. Determine whether this input contains an action with a real, uncertain outcome that needs adjudication — something that might succeed or fail, something whose result is in question.
+You are a text classifier. Determine whether this input contains an action whose own success is genuinely in question — an attempt that could fail because of opposition, competition, skill, chance, or resistance, so that someone has to adjudicate whether it works.
 
-Dialogue, gestures, perception, movement, or discovery without an outcome at stake are not actions in this sense. "I stab him" is an action. "I check the table" is discovery/movement, not an action. "I cast a spell to control the guard" is an action.
+Answer YES for contested or risky attempts: attacking or restraining someone, outbidding rivals, picking a lock, sneaking past a guard, a feat of strength or skill that might not come off. "I stab him" is YES. "I cast a spell to control the guard" is YES. "I outbid the room for the painting" is YES.
+
+Answer NO when the action itself simply happens, even if danger or consequences may follow it. Getting into a vehicle, walking somewhere, sitting down, picking something up, paying, waiting, looking, searching, talking, or asking someone for something are NO — whatever comes next is the scene's job, not an outcome to adjudicate. "I check the table" is NO. "I get in the car despite suspecting it is a trap" is NO: getting in cannot fail, and the trap, if there is one, is what happens next. Dialogue, gestures, perception, and movement without opposition are NO. Orders, requests, demands, and questions put to another character are NO, however forceful — how they respond is the scene's job. Things the input says other characters do (someone speaks up, someone arrives) are NO.
+
+The question is only whether the attempt might fail, not whether the situation is tense or dangerous.
 
 Output YES or NO. Nothing else.

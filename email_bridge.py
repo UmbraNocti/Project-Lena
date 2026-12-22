@@ -340,6 +340,14 @@ def _send_reply(server, settings, original_msg, sender_addr, reply_text):
 
 # ── Main loop ─────────────────────────────────────────────────────────────────
 
+def _open_inbox(server, settings):
+    """A logged-in IMAP session with INBOX selected."""
+    imap = imaplib.IMAP4_SSL(server["imap_host"], server["imap_port"])
+    imap.login(settings["email"], settings["password"])
+    imap.select("INBOX")
+    return imap
+
+
 def run(mode, canon, process_comment, stop_event):
     """
     Entry point controller.py calls in its own background thread.
@@ -376,9 +384,7 @@ def run(mode, canon, process_comment, stop_event):
 
     while not stop_event.is_set():
         try:
-            imap = imaplib.IMAP4_SSL(server["imap_host"], server["imap_port"])
-            imap.login(settings["email"], settings["password"])
-            imap.select("INBOX")
+            imap = _open_inbox(server, settings)
 
             status, data = imap.search(None, "UNSEEN")
             if status == "OK":
@@ -403,7 +409,19 @@ def run(mode, canon, process_comment, stop_event):
                     body = _extract_body(msg, strip_quotes=strip_quotes)
 
                     reply_text = process_comment(body, speaker)
-                    imap.store(num, "+FLAGS", "\\Seen")
+                    # process_comment may have waited out a dream (single-thread mode, BRIDGES.md); the server can
+                    # drop an idle session in that time. Reconnect and mark this message by its Message-ID rather
+                    # than lose the reply, then start a fresh poll (sequence numbers belong to the old session).
+                    fresh_poll = False
+                    try:
+                        imap.store(num, "+FLAGS", "\\Seen")
+                    except Exception as e:
+                        print(f"[EMAIL] Mail session dropped while Lena was busy ({e}); reconnecting.")
+                        imap = _open_inbox(server, settings)
+                        st, found = imap.search(None, "HEADER", "Message-ID", msg_id)
+                        for n in (found[0].split() if st == "OK" and found and found[0] else []):
+                            imap.store(n, "+FLAGS", "\\Seen")
+                        fresh_poll = True
 
                     if mode == "full" and reply_text and addr:
                         if _sender_locked_out(addr, lockout_log, max_per_hour):
@@ -420,6 +438,8 @@ def run(mode, canon, process_comment, stop_event):
                                     print(f"[EMAIL] Replied to {speaker} <{addr}>.")
                                 except Exception as e:
                                     print(f"[EMAIL] Failed to send reply: {e}")
+                    if fresh_poll:
+                        break
 
             imap.logout()
             _save_seen(seen)

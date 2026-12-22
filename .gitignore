@@ -33,6 +33,9 @@ lena_inbox_2/
 email_seen.json
 email_lockouts.json
 rss_seen.json
+rimworld_bridge_state.json
+rimworld_bridge_state.json.bak-*
+data/move_reverts/
 
 # Desktop / editor
 .aider*

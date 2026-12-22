@@ -64,10 +64,10 @@ SETTINGS_FILE = ROOT / "settings.txt"
 _DEFAULTS = {
     "gist_min_mentions": 10,        # a handle may found a gist once this many memories (all time, in its canon) carry it
     "gist_prior": 0.043,            # share of the words the gist gate has to judge that really deserve a gist
-    "gist_fold_chars": 24000,
-    "dream_pause_seconds": 0.0,
-    "gist_judge_margin": 1.0,       # Bayes scores this close to the line (and names that are ordinary words) are asked of a model in the dream; 0 = never     # rest between the dream's model calls (a hot or shared GPU); 0 = none
-    "alias_overlap": 0.85,          # two names are aliases when each one's memories are at least this share of the other's       # most source text sent in one gist call (about 6-7k tokens); more is folded in over several calls
+    "gist_fold_chars": 24000,       # most source text sent in one gist call (about 6-7k tokens); more is folded in over several calls
+    "dream_pause_seconds": 0.0,     # rest between the dream's model calls (a hot or shared GPU); 0 = none
+    "gist_judge_margin": 1.0,       # Bayes scores this close to the line (and names that are ordinary words) are asked of a model in the dream; 0 = never
+    "alias_overlap": 0.85,          # two names are aliases when each one's memories are at least this share of the other's
     "recall_vector_hits": 2,
     "recall_mined_weight": 0.2,
     "recall_mined_per_hit": 10,
@@ -103,7 +103,7 @@ def settings():
             if not line or line.startswith("#") or "=" not in line:
                 continue
             key, val = line.split("=", 1)
-            key, val = key.strip().strip('"').strip("'"), val.strip().strip('"').strip("'")
+            key, val = key.strip().strip('"').strip("'"), llm_client.parse_setting_value(val)
             if key in values:
                 default = _DEFAULTS[key]
                 try:
@@ -147,9 +147,11 @@ def canon_id(conn, canon, create=False):
         return row[0]
     if not create:
         return None
-    cur = conn.execute("INSERT INTO Canons (Name, NameKey, CreatedAt) VALUES (?, ?, strftime('%s','now'))", (canon.strip(), key))
+    # OR IGNORE: several seeds can reach a brand-new canon at the same moment (one process each); the first one
+    # makes the row and the rest must find it, not fail on the unique NameKey.
+    conn.execute("INSERT OR IGNORE INTO Canons (Name, NameKey, CreatedAt) VALUES (?, ?, strftime('%s','now'))", (canon.strip(), key))
     conn.commit()
-    return cur.lastrowid
+    return conn.execute("SELECT CanonID FROM Canons WHERE NameKey = ?", (key,)).fetchone()[0]
 
 
 def canon_name(conn, cid):

@@ -51,6 +51,25 @@ from pathlib import Path
 _SETTINGS = {}
 
 
+def parse_setting_value(raw):
+    """The value half of a settings.txt line.
+
+    A space and then # starts a comment, which is how the docs write examples,
+    so pasting one of those lines works. A quoted value keeps everything inside
+    the quotes, including a #.
+    """
+    raw = raw.strip()
+    if len(raw) >= 2 and raw[0] in "\"'":
+        quote = raw[0]
+        end = raw.find(quote, 1)
+        if end != -1:
+            return raw[1:end]
+    cut = raw.find(" #")
+    if cut != -1:
+        raw = raw[:cut]
+    return raw.strip().strip('"').strip("'")
+
+
 def _load_settings():
     """Load backend, auth, model, and threshold config from settings.txt at module startup."""
     global _SETTINGS
@@ -60,7 +79,7 @@ def _load_settings():
     
     # Defaults (IP:port format)
     _SETTINGS = {
-        "default_backend": "127.0.0.1:5001",
+        "default_backend": "127.0.0.1:8080",
         "default_api_key": "",
         "default_model": "",
         "small_backend": "",  # "" = disabled
@@ -79,8 +98,15 @@ def _load_settings():
         "vision_max_images": 2,
         "vision_max_px": 1024,
         "small_threshold": 5000,
-        "large_threshold": 50000,
+        "large_threshold": 40000,
         "min_output_tokens": 500,
+        # Thinking cap. "auto" leaves the decision to the caller's preferred_tier
+        # (and, when it asks for nothing, to the model server's own default).
+        # "off" never asks a model to think: thinking flags are always sent as
+        # false, which also overrides the server's own default. "on" is the
+        # mirror image. Set this to off for a model whose thinking runs away and
+        # eats the whole output budget, leaving an empty answer.
+        "thinking": "auto",
         # Embedding route (recall's vector lane). "" = disabled: recall then runs on
         # handles alone. OpenAI-compatible /v1/embeddings, e.g. a llama.cpp
         # server started with --embeddings, or any hosted embeddings API.
@@ -103,7 +129,7 @@ def _load_settings():
                     if "=" in line:
                         key, value = line.split("=", 1)
                         key = key.strip().strip('"').strip("'")
-                        value = value.strip().strip('"').strip("'")
+                        value = parse_setting_value(value)
                         
                         # Parse backend, API key, and model settings
                         if key in ["default_backend", "default_api_key", "default_model",
@@ -113,6 +139,12 @@ def _load_settings():
                                    "embedding_backend", "embedding_api_key", "embedding_model",
                                    "embedding_doc_prefix", "embedding_query_prefix"]:
                             _SETTINGS[key] = value
+                        elif key == "thinking":
+                            choice = value.lower()
+                            if choice in ("auto", "off", "on"):
+                                _SETTINGS["thinking"] = choice
+                            else:
+                                print(f"[LLM_CLIENT][WARNING] thinking = {value!r} is not auto, off or on — keeping auto.")
                         elif key in ["default_vision", "small_vision", "large_vision",
                                      "specialist_send_recalled"]:
                             _SETTINGS[key] = value.lower() == "true"
@@ -276,6 +308,14 @@ def get_completion(system_prompt=None, user_text=None, messages=None,
     thinking_enabled = _select_thinking_mode(messages, max_tokens, preferred_tier)
     if thinking is not None:
         thinking_enabled = bool(thinking)
+    # settings.txt has the last word: thinking = off/on pins every call, and
+    # pins it explicitly (not as None), so it also overrides whatever default
+    # the model server was started with.
+    cap = _SETTINGS.get("thinking", "auto")
+    if cap == "off":
+        thinking_enabled = False
+    elif cap == "on":
+        thinking_enabled = True
     
     # Vision attempt — only when images were supplied AND some route can see.
     # Any failure here falls through to the ordinary blind path below.
@@ -714,6 +754,9 @@ def _send_request(backend, messages, max_tokens, temperature, top_p,
     # it only gets standard OpenAI keys. Local tiers keep the extras.
     if backend_tier != "specialist":
         payload["repetition_penalty"] = repetition_penalty
+        # llama.cpp's server only reads "repeat_penalty"; "repetition_penalty" (vLLM / HF naming) is silently
+        # ignored there. Send both so the penalty actually applies whichever server is on the other end.
+        payload["repeat_penalty"] = repetition_penalty
     
     # thinking_enabled is None when the caller didn't request an explicit
     # tier — in that case we send no thinking-related keys at all so the
@@ -742,8 +785,27 @@ def _send_request(backend, messages, max_tokens, temperature, top_p,
     # at the start of content rather than emitting it as a separate field.
     # Strip it unconditionally rather than chasing per-model field names —
     # a no-op for content that never had one.
-    content = response_json["choices"][0]["message"].get("content", "").strip()
+    choice = response_json["choices"][0]
+    message = choice.get("message", {})
+    content = (message.get("content") or "").strip()
     content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+
+    # An empty answer with a 200 OK is almost always a thinking model that spent
+    # its whole output budget reasoning: the server puts the reasoning in its own
+    # field and leaves content empty. Callers only see "" and cannot tell that
+    # from a model that genuinely said nothing, so say it here, once, with the
+    # numbers that identify it.
+    if not content:
+        reasoning = (message.get("reasoning_content") or message.get("reasoning") or "")
+        finish = choice.get("finish_reason")
+        used = (response_json.get("usage") or {}).get("completion_tokens")
+        detail = f"finish_reason={finish!r}, completion_tokens={used}, max_tokens sent={effective_max_tokens}"
+        if reasoning:
+            print(f"[LLM_CLIENT][WARNING] Empty answer from {backend_tier} backend: all of it went to thinking "
+                  f"({len(reasoning)} chars of reasoning, {detail}). Set thinking = off in settings.txt, or raise "
+                  f"min_output_tokens, so the model has room to answer.")
+        else:
+            print(f"[LLM_CLIENT][WARNING] Empty answer from {backend_tier} backend ({detail}).")
     return content
 
 
@@ -781,10 +843,11 @@ def is_backend_alive(backend=None, backend_tier="default"):
             headers["Authorization"] = f"Bearer {api_key}"
         
         # Minimal test: single message, instant response (1 token max)
+        model = _SETTINGS.get(f"{backend_tier}_model", "") or "local"
         r = requests.post(
             url,
             json={
-                "model": "local",
+                "model": model,
                 "messages": [{"role": "user", "content": "ok"}],
                 "max_tokens": 1
             },
@@ -792,7 +855,7 @@ def is_backend_alive(backend=None, backend_tier="default"):
             timeout=2
         )
         return r.status_code == 200
-    except:
+    except Exception:
         return False
 
 

@@ -57,8 +57,10 @@ DB_PATH = ROOT / "MEM.db"
 
 # ── Settings ──────────────────────────────────────────────────────────────────
 TOP_N = 10000                        # default character budget for recalled memories
-IMAGE_REASONING_MIN_SCORE = 0.02     # recalled images below this percentile are dropped; low on purpose —
-                                     # the model reasons over them, the show-gate decides what the user sees
+IMAGE_MIN_SCORE = 1.0                # an image needs at least this much matched tag rarity to be recalled
+IMAGE_SECOND_RATIO = 0.6             # a second image only at >= this share of the first's score, and only if it
+                                     # matched something besides a name (no name-only duplicates)
+IMAGE_REFERENCE_HANDLES = {"refer", "sheet"}   # a name-only match prefers that person's reference image
 
 
 # Problems that reduced (but did not stop) the last recall, for controller.py to pass on to the model.
@@ -131,9 +133,8 @@ def build_dossier_text(dossier):
 
 def fetch_images_for_keywords(conn, keyword_ids, cid=None, canon_locked=False):
     """
-    Pulls images sharing a keyword, via Nodes.ImageID
-    instead of Nodes.MemID. Returns list of dicts, same shape pattern as
-    memory dicts so score_images() can reuse the same scoring math.
+    Pulls images sharing at least one of the keywords, via Nodes.ImageID
+    instead of Nodes.MemID. Returns list of dicts for score_images().
 
     canon_locked: only images whose CanonID is cid — images participate
     in the same canon lock as text memories.
@@ -181,48 +182,65 @@ def fetch_images_for_keywords(conn, keyword_ids, cid=None, canon_locked=False):
     return images
 
 
-def score_images(images, total_keywords, anchor_time=None):
+def score_images(conn, images, query_handles, rarity):
     """
-    Keyword-overlap score with distance decay (the original recall formula, kept for images) —
-    images have no RecallCount sign concept, so there's no "derived" image.
+    Rarity-weighted tag match, the same weighting as text recall. An image's tags say what it is (image_tags.py),
+    so a match on a rarely mentioned subject (a ship, a place) outweighs one on a name every memory carries.
+      score      = sum of rarity over the tags the query shares with the image
+      percentile = that share of the image's own tag rarity: how fully the query names what the image is
+                   (the post-reply show gate reads it)
+    A name-only match prefers that person's reference image. Sorted best first.
     """
-    anchor = anchor_time if anchor_time is not None else time.time()
-    seconds_per_day = 86400
-    max_possible_score = total_keywords if total_keywords > 0 else 1
-
+    query = set(query_handles)
     for img in images:
-        days_since   = abs(anchor - img["origin_time"]) / seconds_per_day
-        match_count  = img["match_count"]
-        img_kw_count = img["memory_keyword_count"]
-
-        concentration_ratio   = total_keywords / img_kw_count if img_kw_count > 0 else 1
-        effective_match_count = match_count * concentration_ratio
-        base_decay             = 1 / (1 + days_since)
-
-        if effective_match_count > 0:
-            score = effective_match_count * (base_decay ** (1 / effective_match_count))
-        else:
-            score = 0
-
-        img["score"]      = score
-        img["percentile"] = round(score / max_possible_score, 4)
-
-    images.sort(key=lambda i: i["score"], reverse=True)
+        tags = [k for (k,) in conn.execute(
+            "SELECT k.Key FROM Nodes n JOIN Keywords k ON k.KeyID = n.KeyID WHERE n.ImageID = ?", (img["image_id"],))]
+        hit = [h for h in tags if h in query]
+        total = sum(rarity(h) for h in tags) or 1.0
+        img["matched"] = hit
+        img["score"] = sum(rarity(h) for h in hit)
+        img["percentile"] = round(img["score"] / total, 4)
+        img["names_only"] = bool(hit) and all(h.isupper() for h in hit)
+        img["reference"] = bool(IMAGE_REFERENCE_HANDLES & set(tags))
+    images.sort(key=lambda i: (i["score"], i["names_only"] and i["reference"]), reverse=True)
     return images
 
 
+def pick_images(images, max_images):
+    """The floor: the best image if it clears IMAGE_MIN_SCORE; more only when close to it and not name-only."""
+    picked = []
+    for img in images:
+        if len(picked) >= max_images or img["score"] < IMAGE_MIN_SCORE:
+            break
+        if picked and (img["score"] < IMAGE_SECOND_RATIO * picked[0]["score"] or img["names_only"]):
+            continue
+        picked.append(img)
+    return picked
+
+
 def increment_recall_counts(conn, mem_refs):
-    """Increment recall count magnitude, preserving sign (derived stays negative)."""
-    for ref in mem_refs:
-        conn.execute("""
-            UPDATE Memory
-            SET RecallCount = CASE
-                WHEN RecallCount < 0 THEN RecallCount - 1
-                ELSE RecallCount + 1
-            END
-            WHERE MemRef = ?
-        """, (ref,))
-    conn.commit()
+    """
+    Increment recall count magnitude, preserving sign (derived stays negative). Best effort: the memories are
+    already chosen, and a count that misses one bump is harmless, so a failure here never costs the recall.
+    The commit first ends the transaction scoring left open (its TEMP table writes begin one, pinned to the
+    database as it was then). Writing from that old snapshot after a seed committed fails at once with
+    "database is locked", whatever the busy timeout; a fresh transaction just waits out the seed's write.
+    """
+    try:
+        conn.commit()
+        for ref in mem_refs:
+            conn.execute("""
+                UPDATE Memory
+                SET RecallCount = CASE
+                    WHEN RecallCount < 0 THEN RecallCount - 1
+                    ELSE RecallCount + 1
+                END
+                WHERE MemRef = ?
+            """, (ref,))
+        conn.commit()
+    except sqlite3.OperationalError as e:
+        conn.rollback()
+        print(f"[RECALL][WARNING] Recall counts not updated ({e}); the memories are still returned.")
 
 
 def format_timestamp(unix_epoch):
@@ -527,12 +545,18 @@ def recall(user_message: str, last_user: str = "", last_ai: str = "",
         best_images = []
         if include_images:
             try:
-                # the message's words, plus the context text's in Director Mode ("write the next scene" names nothing)
-                words = handle_keywords(user_message + "\n" + (context_text or ""), known)
+                # Only the user's own words and who they are speaking as: never the story tail or other context.
+                # An image comes back for what was actually asked about, or not at all.
+                words = handle_keywords(user_message, known)
+                if speaker and known(str(speaker).upper()):
+                    words.append(str(speaker).upper())
                 kw_ids = lookup_keyword_ids(conn, words)
                 images = fetch_images_for_keywords(conn, kw_ids, cid=cid, canon_locked=locked)
-                images = score_images(images, len(words), anchor_time=anchor_time)
-                best_images = [i for i in images if i["percentile"] >= IMAGE_REASONING_MIN_SCORE][:max_images]
+                images = score_images(conn, images, words, store.rarity)
+                best_images = pick_images(images, max_images)
+                if images:
+                    print(f"[RECALL] Images: " + ", ".join(f"{i['filename']} {i['score']:.2f} {i['matched']}" for i in images[:4])
+                          + f" -> {[i['filename'] for i in best_images]}")
             except Exception as e:
                 print(f"[RECALL][WARNING] Image lookup failed: {e}")
 

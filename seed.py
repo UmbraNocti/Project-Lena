@@ -108,9 +108,9 @@ def store_image_memory(filename, keywords, cid=None):
     MemID is left NULL on these Nodes rows — a Nodes row is either a
     Memory-Keyword link or an Image-Keyword link, never both.
     """
-    if not keywords:
-        return None
-
+    # An image is stored even with no tags yet: its tags may arrive with the user's next message
+    # (image_tags.py, the follow-up question), and link_tags() needs the row to exist.
+    keywords = keywords or []
     origin_time = int(time.time())
     conn = None
     try:
@@ -233,7 +233,7 @@ def chunk_text(text, min_sentences=4, hard_cap_min=400, hard_cap_max=3000):
 
 
 def seed(user_message: str, ai_response: str, speaker: str = "Anonymous",
-         image_filename: str = None, canon: str = None, document: bool = False):
+         image_filename: str = None, canon: str = None, document: bool = False, image_tags=None):
     """
     speaker: who wrote user_message. None means nobody "said" it (Director Mode's committed story): it is
         stored as plain text with no speaker.
@@ -292,22 +292,27 @@ def seed(user_message: str, ai_response: str, speaker: str = "Anonymous",
                 print(f"[SEED] AI chunk {i+1}: not worth storing.")
 
     # ── Pass 3: Image (if one was uploaded this exchange) ────────────────────
+    # Tagged by what it IS, from what was said about it (image_tags.py): never every handle of the exchange, and
+    # never from its description. image_tags comes from the pipeline, which ran the cascade before replying; any
+    # other path (listening mode, a bridge, a gated or failed reply) tags from the user's message alone.
     if image_filename:
-        combined_text = f"{label}{user_message}\nI said: {ai_response}"
-        image_keywords = extract(combined_text)
-        if image_keywords:
-            image_id = store_image_memory(image_filename, image_keywords, cid=cid)
-            # Supplemental description + extra keywords, only when a vision
-            # route exists. Runs here in the seed thread, so it never blocks
-            # a reply; the image is already usable by keyword either way.
-            if image_id is not None:
-                try:
-                    import image_describe
-                    image_describe.describe_and_link(image_id, image_filename, combined_text)
-                except Exception as e:
-                    print(f"[SEED][WARNING] Image description skipped: {e}")
-        else:
-            print("[SEED] Image: no keywords extracted, not linked.")
+        if image_tags is None:
+            try:
+                import image_tags as tagger
+                image_tags = tagger.tag_from_text(f"{label}{user_message}")
+            except Exception as e:
+                print(f"[SEED][WARNING] Image tagging failed: {e}")
+                image_tags = []
+        image_id = store_image_memory(image_filename, image_tags, cid=cid)
+        if not image_tags:
+            print("[SEED] Image stored with no tags yet.")
+        # A description, only when a vision route exists: text the model can reason over, not tags.
+        if image_id is not None:
+            try:
+                import image_describe
+                image_describe.describe_and_link(image_id, image_filename, f"{label}{user_message}\nI said: {ai_response}")
+            except Exception as e:
+                print(f"[SEED][WARNING] Image description skipped: {e}")
     names_conn.close()
 
 
