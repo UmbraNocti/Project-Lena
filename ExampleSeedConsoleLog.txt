@@ -1,0 +1,389 @@
+[2026-12-23 08:19:01] === Lena started (pid 8684) ===
+[2026-12-23 08:19:01] [CONFIG] small_backend not set — small-tier calls use default_backend.
+[2026-12-23 08:19:01] [CONFIG] large_backend not set — large-tier calls use default_backend.
+[2026-12-23 08:19:01] [CONFIG] Vision route: native.
+[2026-12-23 08:19:01] [DB_SETUP] created a new MEM.db at /var/home/UmbraNocti/Desktop/LLM_Projects/Project-Lena-Public/MEM.db; 669 handles that never get a gist and a gist gate trained on 838 labeled stems
+[2026-12-23 08:19:01] [INFO] Checking memory scripts...
+[2026-12-23 08:19:01] [INFO] Memory scripts OK.
+[2026-12-23 08:19:01] [INFO] Starting chat UI at http://localhost:5000
+[2026-12-23 08:19:01]  * Serving Flask app 'controller'
+[2026-12-23 08:19:01]  * Debug mode: off
+[2026-12-23 08:19:01] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+[2026-12-23 08:19:01]  * Running on all addresses (0.0.0.0)
+[2026-12-23 08:19:01]  * Running on http://127.0.0.1:5000
+[2026-12-23 08:19:01]  * Running on http://192.168.12.178:5000
+[2026-12-23 08:19:01] Press CTRL+C to quit
+[2026-12-23 08:19:08] 127.0.0.1 - - [23/Dec/2026 08:19:08] "GET / HTTP/1.1" 200 -
+[2026-12-23 09:19:58] 100.127.11.74 - - [23/Dec/2026 09:19:58] "GET / HTTP/1.1" 200 -
+[2026-12-23 09:20:35] 100.127.11.74 - - [23/Dec/2026 09:20:35] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 09:41:32] [LISTEN] Large input detected (3020 chars)
+[2026-12-23 09:41:32] [SEED] User message split into 5 chunk(s)
+[2026-12-23 09:41:32] [SEED] Stored memory (MemRef=1) with keywords: ['morn', 'LENA', 'develop', 'PROJECT', 'start', 'explain', 'simpl', 'term', 'system', 'inspir', 'biolog', 'origin', 'stori', 'teller', 'suppos', 'order', 'els', 'sens', 'begin', 'foundat', 'past', 'found', 'storytel', 'play', 'video', 'game', 'enjoy', 'old-school', 'school', 'text', 'base', 'adventur', 'issu', 'though', 'becam', 'wors', 'wore', 'accumul', 'histori', 'grew', 'thread', 'eventu', 'lost', 'wonder', 'hell', 'neuron', 'measur', 'score', 'billion', 'manag', 'hundr', 'paramet', 'match', 'point', 'stand', 'human', 'brain', 'year', 'store', 'experi', 'learn', 'influenc', 'futur', 'decis', 'construct', 'complex', 'limit', 'know', 'oper', 'entir', 'bodi']
+[2026-12-23 09:41:32] [SEED] Stored memory (MemRef=2) with keywords: ['LLM', 'comparison', 'complex', 'agent', 'loop', 'modern', 'memori', 'system', 'repeat', 'transform', 'front', 'hold', 'limit', 'store', 'knowledg', 'learn', 'real', 'sens', 'either', 'hit', 'differ', 'lack', 'subconsci']
+[2026-12-23 09:41:32] [SEED] Stored memory (MemRef=3) with keywords: ['see', 'human', 'rememb', 'particular', 'smell', 'hit', 'conscious', 'mind', 'stain', 'mildew', 'sudden', 'fill', 'imag', 'BITTERCOAST', 'MORROWIND', 'theme', 'music', 'parent', 'basement', 'learn', 'novel', 'guess', 'whether', 'topic', 'bull-shit', 'bull', 'shit']
+[2026-12-23 09:41:32] [SEED] Stored memory (MemRef=4) with keywords: ['idea', 'step', 'learn', 'mirror', 'action', 'guess', 'LLM', 'train', 'clarifi', 'basic', 'motor', 'skill', 'linguist', 'human', 'infant', 'develop', 'inner', 'voic', 'abil', 'form', 'intern', 'epistem', 'self', 'real', 'teach', 'man', 'becom', 'pilot', 'carpent', 'build', 'beauti', 'chair', 'accumul', 'store', 'knowledg', 'memori', 'experi', 'express', 'sight', 'sound', 'smell', 'import']
+[2026-12-23 09:41:32] [SEED] Stored memory (MemRef=5) with keywords: ['mind', 'set', 'build', 'system', 'base', 'intellig', 'memori', 'subconsci', 'LLM', 'hold', 'seat', 'cognit', 'project', 'LENA', 'precis', 'public', 'releas', 'person', 'databas', 'origin']
+[2026-12-23 09:41:32] [LISTEN] Seeded raw block (3020 chars)
+[2026-12-23 09:41:32] [LLM_CLIENT][WARNING] small_backend is not set; small-tier calls are using default_backend.
+[2026-12-23 09:41:34] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 09:41:34] 100.127.11.74 - - [23/Dec/2026 09:41:34] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 09:53:57] [LISTEN] Large input detected (2437 chars)
+[2026-12-23 09:53:57] [SEED] User message split into 2 chunk(s)
+[2026-12-23 09:53:57] [SEED] Stored memory (MemRef=6) with keywords: ['continu', 'written', 'almost', 'entir', 'PYTHON', 'done', 'deliber', 'keep', 'cross', 'platform', 'possibl', 'compar', 'stack', 'work', 'depend', 'minimum', 'code', 'various', 'agent', 'architectur', 'decsion', 'anyway', 'main', 'compon', 'CONTROLLER', 'sinc', 'refactor', 'split', 'may', 'individu', 'part', 'control', 'act', 'sub', 'conscious', 'system', 'flow', 'inform', 'decid', 'rememb', 'interact', 'world', 'SQL', 'DATABASE', 'store', 'everi', 'exchang', 'LLM', 'databas', 'recal', 'chose', 'deliberat', 'biolog', 'memori', 'relat', 'index', 'design', 'problem', 'solv', 'reason', 'industri', 'need', 'reinvent', 'wheel', 'proper', 'built', 'simpl', 'schema', 'carri', 'massiv', 'amount', 'importiaint', 'unspoken', 'data', 'inter-connect', 'inter', 'connect']
+[2026-12-23 09:53:57] [SEED] Stored memory (MemRef=7) with keywords: ['last', 'LLM', 'everyon', 'call', 'origin', 'term', 'transform', 'better', 'fit', 'sole', 'purpos', 'system', 'reason', 'memori', 'biolog', 'analog', 'conscious', 'mind', 'context', 'window', 'work', 'everytim', 'control', 'need', 'linguist', 'understand', 'primit', 'method', 'build', 'prompt', 'queri', 'includ', 'final', 'respons', 'user', 'inform', 'come', 'sourc', 'decid', 'sit', 'quiet', 'listen', 'repli', 'packet', 'relev', 'send', 'impos', 'model', 'know', 'absenc', 'addit', 'methodolog', 'capabl', 'real', 'learn', 'store', 'dreamcycl', 'rumin', 'organ', 'simpl', 'summari', 'evolv', 'gist', 'topic', 'peopl']
+[2026-12-23 09:53:57] [LISTEN] Seeded raw block (2437 chars)
+[2026-12-23 09:53:59] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 09:53:59] 100.127.11.74 - - [23/Dec/2026 09:53:59] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 09:56:29] [LISTEN] Large input detected (14082 chars)
+[2026-12-23 09:56:29] [SEED] User message split into 15 chunk(s)
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=8) with keywords: ['one', 'messag', 'step', 'CONTROLLER', 'pipelin', 'tempor', 'anchor', 'recal', 'repli', 'gate', 'seed', 'broad', 'cue', 'list', 'month', 'holiday', 'date', 'check', 'user', 'unmistak', 'refer', 'spring', 'follow-up', 'follow', 'eat', 'call', 'small-tier', 'small', 'tier', 'LLM', 'resolv', 'yyyy-mm-dd', 'yyyi', 'context', 'measur', 'recenc', 'ident', 'speaker', 'person', 'gist', 'canon', 'open', 'chat', 'set', 'dossier', 'persona', 'adopt', 'gistref', 'els', 'whose', 'handl', 'LENA', 'secondhand', 'includ', 'top', 'budget', 'DIRECTOR', 'MODE', 'charact', 'play', 'action', 'dialogu', 'scene', 'path', 'direct', 'prose', 'vector', 'lane', 'embed', 'memori', 'default', 'cosin', 'verbatim', 'deriv', 'taken', 'embedd', 'configur', 'failur', 'simpli', 'leav', 'whole', 'associ', 'read', 'databas', 're-deriv', 'text', 'link', 'NODES', 'seven', 'entri', 'point', 'full', 'weight', 'hit', 'rarest']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=9) with keywords: ['recal', 'mine', 'weight', 'lead', 'across', 'NODES', 'memori', 'ident', 'gist', 'rarest', 'handl', 'join', 'singl', 'tag', 'vector', 'hit', 'taken', 'text', 'instead', 'read', 'hand', 'rariti', 'sourc', 'number', 'carri', 'stem', 'drop', 'score', 'sum', 'share', 'exp', 'day', 'anchor', 'one', 'queri', 'KEYWORDS', 'index', 'tablestor', 'noth', 'cach', 'tabl', 'DIRECTOR', 'prompt', 'check', 'fill', 'rank', 'budget', 'charact', 'dossier', 'ride', 'charg', 'top', 'amnesia', 'databas', 'lane', 'fail', 'rais', 'RECALLUNAVAILABLE', 'CONTROLLER', 'answer', 'mode', 'model', 'get', 'notic', 'troubleshoot', 'guid', 'txt', 'actual', 'error', 'user', 'rememb', 'canon', 'hard', 'gate', 'row', 'CANONS', 'everi', 'imag', 'CANONID', 'empti', 'open']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=10) with keywords: ['canon', 'set', 'memori', 'elig', 'person', 'gist', 'includ', 'someon', 'open-chat', 'open', 'chat', 'show', 'insid', 'DISCORD', 'imag', 'recal', 'keyword', 'lookup', 'driven', 'messag', 'speaker', 'behind', 'lock', 'repli', 'gate', 'read', 'charact', 'block']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=11) with keywords: ['DIRECTOR', 'MODE', 'director', 'session', 'recal', 'serv', 'block', 'revis', 'budget', 'chat', 'charact', 'memori', 'plus', 'roll', 'context', 'newest', 'stori', 'text', 'whole', 'paragraph', 'tail', 'char', 'repeat', 'show', 'vector', 'hit', 'spread', 'input', 'togeth', 'end', 'get', 'three', 'commit', 'work', 'document', 'least', 'one', 'default', 'section', 'note', 'alon', 'edit', 'bring', 'someon', 'two', 'latest', 'tempor', 'anchor', 'wall-clock', 'wall', 'clock', 'stand', 'slice', 'dossier', 'gist', 'everi', 'entiti', 'name', 'top', 'rarest', 'handl', 'shape', 'lane', 'prompt', 'raw', 'imag', 'vision', 'rout', 'exist', 'pictur', 'map', 'ship', 'attach', 'generat', 'call', 'model', 'reason', 'user', 'lookup', 'use', 'play', 'come', 'score']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=12) with keywords: ['score', 'imag', 'pick', 'sum', 'rariti', 'tag', 'share', 'queri', 'text', 'recal', 'rare', 'mention', 'subject', 'ship', 'outrank', 'everi', 'memori', 'carri', 'name-on', 'match', 'prefer', 'person', 'refer', 'sheet', 'best', 'need', 'least', 'IMAGE', 'MIN', 'SCORE', 'second', 'one', 'SECOND', 'RATIO', 'normal', 'result', 'failur', 'fail', 'pass', 'stori', 'prompt', 'written', 'without', 'warn', 'appear', 'status', 'line', 'dossier', 'pull', 'revis', 'join', 'list', 'commit-tim', 'commit', 'mainten', 'review']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=13) with keywords: ['handl', 'KEYWORDS', 'keyword', 'util', 'hold', 'one', 'copi', 'storag', 'recal', 'share', 'stop', 'list', 'PORTER', 'stemmer', 'porter', 'part', 'speech', 'pos', 'data', 'lexicon', 'tsv', 'built', 'WORDNET', 'index', 'file', 'see', 'LICENSE', 'txt', 'ensur', 'symbol', 'store', 'UPPER', 'CASE', 'greta', 'everi', 'stem', 'lower', 'case', 'begin', 'capit', 'mid-sent', 'mid', 'sentenc', 'start', 'text', 'known', 'dictionari', 'SILVER', 'charact', 'silver', 'colour', 'differ']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=14) with keywords: ['seed', 'tag', 'chunk', 'handl', 'LLM', 'call', 'goe', 'dream', 'deriv', 'memori', 'imag', 'except', 'user', 'give', 'model', 'propos', 'KEYWORDS', 'exist', 'surviv', 'descript', 'add', 'associ', 'passag', 'three', 'charact', 'howev', 'common', 'one', 'tell', 'rare', 'recal', 'job', 'rariti', 'weight', 'storag', 'hyphen', 'compound', 'whole', 'part', 'cryo-pod', 'cryo', 'pod', 'accent', 'fold', 'YUCATAN', 'databas', 'written', 'kept', 'rarest', 'brought', 'date', 'second', 'python', 'retag', 'MEM', 'keep', 'copi', 'may', 'found', 'gist', 'decid', 'gistabl', 'cycl', 'per', 'canon', 'read', 'text', 'least', 'min', 'mention', 'ordinari', 'carri', 'togist', 'human', 'say-so', 'mean', 'name', 'upper-cas', 'upper', 'case', 'pass', 'everi', 'naiv', 'BAYES', 'classifi', 'spell', 'speech', 'GISTABLEMODEL', 'tabl', 'train', 'data', 'label', 'csv', 'hand', 'turn', 'rule', 'load', 'prior', 'share', 'deserv']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=15) with keywords: ['dream', 'handl', 'say-so', 'gist', 'whose', 'answer', 'uncertain', 'ordinari', 'BISCUIT', 'SUNDAY', 'BAYES', 'score', 'within', 'judg', 'margin', 'line', 'model', 'read', 'sentenc', 'appear', 'whether', 'subject', 'worth', 'stand', 'note', 'prompt', 'txt', 'store', 'TOGIST', 'human', 'overwritten', 'databas', 'ship', 'everi', 'label', 'mark', 'set', 'refresh', 'deriv', 'memori', 'tag', 'cycl']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=16) with keywords: ['tempor', 'consolid', 'uninterrupt', 'cluster', 'per', 'canon', 'summari', 'belong', 'embed', 'without', 'open', 'symbol', 'gist', 'one', 'handl', 'may', 'found', 'see', 'memori', 'sourc', 'text', 'fold', 'char', 'charact', 'larg', 'model', 'think', 'subject', 'natur', 'voic', 'relationship', 'shape', 'reveal', 'five', 'defin', 'event', 'record', 'stay', 'state', 'dossier', 'prompt', 'dream', 'txt', 'compress', 'person', 'exclud', 'drift', 'log', 'rewritten', 'rewrit', 'kept', 'least', 'two', 'name', 'mention', 'besid', 'ALIASES', 'determinist', 'start', 'whose', 'near', 'set', 'alia', 'overlap', 'written', 'side', 'tabl', 'CANONID', 'KEYID', 'MAINKEYID', 'most-ment', 'main', 'longer', 'read', 'whole', 'group', 'recal', 'walk', 'keeton', 'reach', 'file', 'MARLOWE']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=17) with keywords: ['compress', 'member', 'gist', 'get', 'one', 'readabl', 'line', 'alia', 'MARLOWE', 'JAMES', 'KEETON', 'wrong', 'undon', 'delet', 'row', 'IMAGE', 'descript', 'person', 'dossier', 'persona', 'open', 'chat', 'everi', 'canon', 'talk', 'LENA', 'convers', 'partner', 'answer', 'least', 'time', 'turn', 'feed', 'pass', 'comment', 'adopt', 'exist', 'whose', 'handl', 'secondhand', 'rewrit', 'statement', 'maintain', 'touch', 'written', 'rewritten', 're-embed', 'embed', 'immedi']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=18) with keywords: ['DATABASE', 'setup', 'code', 'creat', 'tabl', 'CONTROLLER', 'run', 'start-up', 'start', 'safe', 'hand', 'python', 'add', 'emb', 'everi', 'memori', 'instead', 'wait', 'dream', 'cycl']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=19) with keywords: ['MEM', 'creat', 'fresh', 'one', 'everi', 'tabl', 'default', 'DIRECTOR', 'command', 'exist', 'check', 'gist', 'gate', 'ad', 'miss', 'databas', 'CANONS', 'older', 'handl', 'form', 'liter', 'STEM', 'column', 'refus', 'messag', 'say', 'move', 'asid', 'LENA', 'start', 'get', 'ship', 'hand', 'label', 'mark', 'TOGIST', 'train', 'embed', 'model', 'chang', 'prefix', 'clear', 'rebuild', 'HOLDS', 'memori', 'bare', 'text', 'SPEAKERID', 'empti', 'stori', 'note', 'PARTNERID', 'line', 'answer', 'CANONID', 'open', 'EMBEDDING', 'SPEAKERS', 'row', 'per', 'speaker', 'self', 'person', 'document', 'canon', 'persona', 'chat', 'adopt', 'far', 'PASS', 'read', 'KEYWORDS', 'NODES', 'imag', 'link', 'dossier', 'state', 'entiti', 'key', 'record', 'everywher', 'insid', 'carri', 'index', 'render', 'add', 'whenev', 'shown', 'dream', 'embedd', 'JAMES', 'LEGACY']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=20) with keywords: ['model', 'see', 'exact', 'DIRECTOR', 'MODE', 'commit', 'speaker', 'stori', 'conversation-partn', 'convers', 'partner', 'bar', 'count', 'person', 'turn', 'LENA', 'line', 'answer', 'PARTNERID']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=21) with keywords: ['MEM', 'track', 'repositori', 'ship', 'empti', 'run', 'LENA', 'alter', 'configur', 'set', 'txt', 'embed', 'backend', 'OPENAI-COMPATIBLE', 'OPENAI', 'compat', 'handl', 'doc', 'prefix', 'search', 'document', 'nomic-embed-text-v', 'nomic', 'emb', 'text', 'trail', 'space', 'ad', 'automat', 'queri', 'recal', 'vector', 'hit', 'mine', 'weight', 'persona', 'min', 'repli', 'ratio', 'memori', 'block', 'size', 'max', 'per', 'cycl', 'numpi', 'speed', 'cosin', 'instal', 'option']
+[2026-12-23 09:56:29] [SEED] Stored memory (MemRef=22) with keywords: ['file', 'see', 'CODEMAP', 'whole', 'system', 'recal', 'memori', 'index', 'tabl', 'walk', 'embed', 'cach', 'canon', 'speaker', 'gistabl', 'may', 'found', 'gist', 'setup', 'upgrad', 'persona', 'dream', 'PASS', 'keyword', 'util', 'tempor', 'anchor', 'seed', 'imag', 'describ', 'control', 'pipelin', 'amnesia', 'note', 'start-up', 'start', 'llm', 'client', 'rout', 'prompt', 'txt', 'data']
+[2026-12-23 09:56:29] [LISTEN] Seeded raw block (14082 chars)
+[2026-12-23 09:56:32] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 09:56:32] 100.127.11.74 - - [23/Dec/2026 09:56:32] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 09:59:55] [LISTEN] Large input detected (10764 chars)
+[2026-12-23 09:59:55] [SEED] User message split into 25 chunk(s)
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=23) with keywords: ['past', 'README', 'quick', 'start', 'model', 'embed', 'vision', 'set', 'matter', 'import', 'stori', 'bridg', 'command', 'everi', 'live', 'txt', 'one', 'comment', 'explain', 'chat', 'box', 'open', 'file', 'reload', 're-read', 'read', 'without', 'restart', 'flask', 'port', 'script', 'uncom', 'need']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=24) with keywords: ['exampl', 'note', 'valu', 'space', 'comment', 'line', 'past', 'model', 'LENA', 'talk', 'server', 'OPENAI-COMPATIBLE', 'OPENAI', 'compat', 'chat', 'complet', 'endpoint', 'llama', 'cpp', 'KOBOLDCPP', 'OLLAMA', 'STUDIO', 'vllm', 'host', 'API', 'one', 'backend', 'default', 'slot', 'enough', 'run', 'local', 'STARTER', 'KIT', 'get', 'work', 'EMBEDDING', 'start', 'script', 'step-by-step', 'step', 'walkthrough']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=25) with keywords: ['default', 'backend', 'port', 'URL', 'host', 'LENA', 'add', 'chat', 'complet', 'API', 'key', 'blank', 'local', 'infer', 'model', 'server', 'load', 'llama', 'cpp', 'leav', 'OLLAMA', 'APIS', 'set', 'address', 'https', 'OPENAI', 'com', 'end']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=26) with keywords: ['three', 'slot', 'small', 'default', 'larg', 'request', 'rout', 'size', 'job', 'gate', 'classifi', 'set', 'big', 'one', 'dream', 'els', 'goe', 'cut-off', 'cut', 'off', 'threshold', 'leav', 'blank', 'mix', 'cheap', 'local', 'model', 'repetit', 'call', 'bigger', 'API', 'repli']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=27) with keywords: ['work', 'author', 'setup', 'gemma', 'B-A', 'vision', 'projector', 'alon', 'default', 'smallest', 'qwen', 'convers', 'DIRECTOR', 'MODE', 'notic', 'weaker', 'size', 'benchmark', 'score', 'stori', 'standard', 'RAG', 'see', 'write-up', 'general', 'instruct', 'model', 'follow', 'matter', 'memori', 'hand', 'think', 'spend', 'whole', 'repli', 'reason', 'chat', 'show', 'languag', 'answer', 'noth']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=28) with keywords: ['think', 'send', 'explicit', 'overrid', 'server', 'start', 'reason', 'auto', 'code', 'fallback', 'line', 'miss', 'leav', 'ordinari', 'chat', 'turn', 'small', 'job', 'dream', 'everi', 'call']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=29) with keywords: ['EMBEDDING', 'model', 'option', 'recommend', 'recal', 'work', 'without', 'one', 'dream', 'portrait', 'lose', 'point', 'two', 'benchmark', 'exist', 'question', 'share', 'memori', 'answer', 'small', 'test', 'nomic-embed-text-v', 'nomic', 'emb', 'text', 'run', 'fine', 'CPU', 'second', 'GPU']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=30) with keywords: ['llama-serv', 'llama', 'server', 'nomic-embed-text-v', 'nomic', 'emb', 'text', 'gguf', 'EMBEDDING', 'pool', 'mean', 'port', 'backend', 'doc', 'prefix', 'search', 'document', 'queri', 'memori', 'embed', 'store', 'exist', 'databas', 'away', 'run', 'python', 'setup', 'chang', 'model', 'LENA', 'notic', 'rebuild', 'recal', 'vector', 'hit', 'default', 'closest', 'match', 'take', 'crowd', 'better', 'result']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=31) with keywords: ['vision', 'option', 'one', 'model', 'see', 'imag', 'flag', 'slot', 'default', 'true', 'none', 'fourth', 'rout', 'specialist', 'backend', 'API', 'key', 'point', 'multimod', 'without', 'LENA', 'rememb', 'recal', 'memori', 'separ', 'gate', 'decid', 'pictur', 'templ', 'dungeon', 'map', 'keep', 'room', 'straight']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=32) with keywords: ['vision', 'rout', 'LENA', 'write', 'descript', 'imag', 'found', 'relat', 'max', 'need', 'PILLOW', 'specialist', 'send', 'recal']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=33) with keywords: ['dream', 'stop', 'talk', 'LENA', 'group', 'memori', 'write', 'portrait', 'gist', 'person', 'idea', 'least', 'time', 'notic', 'two', 'name', 'keep', 'convers', 'partner', 'dossier', 'run', 'background', 'block', 'send', 'messag', 'finish', 'one', 'step', 'progress', 'answer']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=34) with keywords: ['idl', 'dream', 'check', 'second', 'consid', 'less', 'turn', 'automat', 'min', 'interv', 'minimum', 'memori', 'sinc', 'paus', 'rest', 'model', 'call', 'hot', 'share', 'GPU', 'start', 'one', 'hand', 'paid', 'API', 'run', 'choos', 'long', 'everyday', 'minut', 'fold']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=35) with keywords: ['big', 'import', 'expens', 'case', 'dream', 'two', 'stori', 'total', 'half', 'million', 'hour', 'infer', 'one', 'usabl', 'whole', 'better', 'see', 'curv', 'benchmark', 'write-up']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=36) with keywords: ['get', 'portrait', 'decid', 'gate', 'least', 'mention', 'mark', 'TOGIST', 'column', 'KEYWORDS', 'tabl', 'name', 'pass', 'small', 'classifi', 'dream', 'model', 'break', 'uncertain', 'tie', 'BISCUIT', 'dog', 'pastri', 'per', 'gist', 'judg', 'margin', 'turn', 'canon']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=37) with keywords: ['CANON', 'box', 'scope', 'convers', 'stori', 'bridg', 'one', 'name', 'world', 'leav', 'blank', 'LENA', 'see', 'everi', 'canon', 'includ', 'set', 'session', 'write', 'work', 'open', 'chat', 'draw', 'privat', 'life', 'DISCORD', 'lock', 'keep', 'famili', 'get', 'peopl', 'talk']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=38) with keywords: ['stori', 'DIRECTOR', 'MODE', 'storytel', 'set', 'CANON', 'box', 'charact', 'stab', 'author', 'arriv', 'late', 'LENA', 'work', 'five', 'kind', 'input', 'draft', 'part', 'comment', 'revis', 'commit', 'becom', 'canon', 'direct', 'rememb', 'SPEAKING', 'dossier', 'button', 'rebuild', 'portrait', 'scratch']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=39) with keywords: ['import', 'exist', 'stori', 'drop', 'text', 'file', 'bridg', 'folder', 'set', 'txt', 'CANON', 'box', 'run', 'listen', 'LENA', 'read', 'rememb', 'dream', 'idl']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=40) with keywords: ['bridg', 'give', 'LENA', 'exist', 'suppli', 'input', 'option', 'repli', 'control', 'els', 'normal', 'chat', 'COMMAND', 'NEEDS', 'email', 'standard', 'librari', 'set', 'txt', 'file', 'pypdf', 'python-docx', 'python', 'docx', 'PDF', 'rss', 'ATOM', 'beautifulsoup', 'reddit', 'praw', 'DISCORD', 'discord', 'bot', 'account', 'start', 'full', 'mode', 'may']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=41) with keywords: ['listen', 'read', 'rememb', 'without', 'repli', 'quit', 'stop', 'email', 'FILE', 'enabl', 'default', 'other', 'instal', 'packag', 'fill', 'set', 'file', 'uncom', 'bridg', 'line', 'txt', 'simplest', 'refer']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=42) with keywords: ['safeti', 'repli', 'gate', 'decid', 'whether', 'bridg', 'comment', 'deserv', 'answer', 'unsur', 'LENA', 'stay', 'silent', 'listen', 'mode', 'email', 'sign', 'lock', 'loop', 'DISCORD', 'bot-on', 'bot', 'reddit', 'delay', 'imag', 'show']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=43) with keywords: ['command', 'COMMAND', 'list', 'everi', 'canon', 'memori', 'move', 'rememb', 'one', 'gist', 'imag', 'alias', 'merg', 'exist', 'stori', 'file', 'touch', 'becom', 'past', 'text', 'refus', 'bridg', 'run', 'unmov', 'undon', 'newest', 'undo', 'keep', 'small', 'revert', 'record', 'IDS', 'data', 'day', 'dream', 'cycl', 'delet', 'older']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=44) with keywords: ['rimworld', 'retcon', 'leav', 'one', 'chang', 'move', 'left', 'renam', 'canon', 'stori', 'file', 'togeth', 'merg', 'taken', 'get', 'number', 'refus', 'bridg', 'run', 'open', 'folder', 'browser', 'set', 'txt', 'default', 'editor', 'reload', 're-read', 'read', 'report', 'problem', 'restart', 'LENA', 'port', 'script', 'dream', 'cycl', 'listen', 'quit', 'see', 'log']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=45) with keywords: ['two', 'plain-text', 'plain', 'text', 'file', 'sit', 'control', 'log', 'txt', 'everi', 'exchang', 'CONSOLE', 'LENA', 'print', 'termin', 'startup', 'dream', 'bridg', 'error', 'timestamp', 'line', 'second', 'one', 'mean', 'run', 'without', 'consol', 'window', 'trail', 'goe', 'wrong', 'debug', 'read', 'memori', 'move', 'pass', 'grow', 'bound']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=46) with keywords: ['rather', 'keep', 'log', 'set', 'file', 'fals', 'txt', 'reload', 'noth', 'written', 'either', 'exist', 'left', 'alon', 'delet']
+[2026-12-23 09:59:55] [SEED] Stored memory (MemRef=47) with keywords: ['databas', 'MEM', 'LENA', 'care', 'download', 'includ', 'one', 'start', 'creat', 'empti', 'older', 'version', 'tell', 'move', 'asid', 'fresh', 'python', 'setup', 'check', 'hand', 'vector', 'embed', 'live', 'memori']
+[2026-12-23 09:59:55] [LISTEN] Seeded raw block (10764 chars)
+[2026-12-23 09:59:58] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 09:59:58] 100.127.11.74 - - [23/Dec/2026 09:59:58] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:10:48] [CHAT] UmbraNocti: On a basic level you will want to know how to help a user op
+[2026-12-23 10:10:49] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 10:10:49] [RECALL] 8 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=1(3%), MemRef=37(3%), MemRef=9(3%), MemRef=8(3%), MemRef=14(2%), MemRef=11(2%), MemRef=19(2%), MemRef=44(2%)
+[2026-12-23 10:10:57] 100.127.11.74 - - [23/Dec/2026 10:10:57] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:10:57] [SEED] User message split into 2 chunk(s)
+[2026-12-23 10:10:57] [SEED] Stored memory (MemRef=48) with keywords: ['basic', 'level', 'will', 'user', 'oper', 'top', 'left', 'screen', 'SPEAKING', 'field', 'type', 'work', 'enter', 'develop', 'talk', 'pseudonym', 'UMBRANOCTI', 'role', 'play', 'charact', 'copi', 'passag', 'LORD', 'RINGS', 'easi', 'overthink', 'simpl', 'attribut']
+[2026-12-23 10:10:57] [SEED] Stored memory (MemRef=49) with keywords: ['CANON', 'field', 'default', 'NONE', 'canon', 'gate', 'open', 'type', 'outsid', 'specif', 'CANONS', 'simpli', 'one', 'protect', 'data', 'provid', 'exampl', 'fan', 'fiction', 'base', 'WITCHER', 'convers', 'lock', 'wall', 'garden', 'past', 'bunch', 'charact', 'inform', 'snippet', 'stori', 'importi', 'noth', 'leak', 'will', 'recal', 'bridg', 'e-mail', 'mail', 'support', 'talk', 'common', 'custom', 'issu', 'system', 'run', 'across', 'though', 'clear', 'memori', 'read', 'everi', 'let', 'discuss', 'ticket', 'LENA', 'seen', 'pull', 'essenc', 'win', 'fight', 'MAT', 'WALSH', 'TRIS', 'MARIGOLD', 'silli', 'pollut']
+[2026-12-23 10:10:57] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 10:10:57] [SEED] Stored memory (MemRef=50) with keywords: ['understand', 'guid', 'user', 'two', 'field', 'SPEAKING', 'establish', 'ident', 'attribut', 'whether', 'UMBRANOCTI', 'play', 'charact', 'specif', 'text', 'LORD', 'RINGS', 'CANON', 'act', 'one-way', 'one', 'gate', 'set', 'canon', 'WITCHER', 'creat', 'wall', 'garden', 'import', 'inform', 'stay', 'contain', 'prevent', 'leakag', 'open', 'chat', 'stori', 'world', 'allow', 'draw', 'past', 'knowledg']
+[2026-12-23 10:23:00] [CHAT] UmbraNocti: In the top center is a toggle switch that says “Ghost Writer
+[2026-12-23 10:23:02] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 10:23:02] [RECALL] 8 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=48(5%), MemRef=6(4%), MemRef=11(4%), MemRef=8(3%), MemRef=49(3%), MemRef=19(2%), MemRef=40(2%), MemRef=14(2%)
+[2026-12-23 10:23:11] 100.127.11.74 - - [23/Dec/2026 10:23:11] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:23:11] [SEED] User message split into 3 chunk(s)
+[2026-12-23 10:23:11] [SEED] Stored memory (MemRef=51) with keywords: ['top', 'center', 'toggl', 'switch', 'GHOST', 'WRITER', 'two', 'differ', 'mode', 'default', 'convers', 'system', 'altern', 'work', 'flow', 'design', 'canon', 'text', 'freeli', 'flip', 'world', 'build', 'talk', 'charact', 'plan', 'plot', 'arc', 'continu', 'origin', 'DIRECTOR', 'MODE', 'may', 'label', 'code']
+[2026-12-23 10:23:11] [SEED] Stored memory (MemRef=52) with keywords: ['screen', 'will', 'chang', 'director', 'mode', 'type', 'press', 'send', 'biggest', 'differ', 'memori', 'control', 'user', 'input', 'save', 'freeli', 'overal', 'scene', 'scope', 'fill', 'charact', 'speak', 'role', 'play', 'system', 'figur', 'give', 'act', 'accord', 'present', 'output', 'WHITE', 'text', 'read', 'approv', 'simpli', 'exampl', 'generic', 'KAEL', 'replac', 'KARL', 'handl', 'broad', 'level', 'command', 'suspens', 'happi', 'done', 'commit', 'similar', 'comit', 'phrase', 'passag', 'append', 'stori', 'document']
+[2026-12-23 10:23:11] [SEED] Stored memory (MemRef=53) with keywords: ['major', 'differ', 'normal', 'convers', 'director', 'mode', 'save', 'everi', 'exchang', 'DIRECTOR', 'commit', 'approv', 'joint', 'stori', 'addit', 'canonnam', 'txt', 'document', 'written', 'take', 'elsewher', 'quit', 'easi', 'type', 'undo', 'similar', 'languag', 'toss', 'start', 'section']
+[2026-12-23 10:23:11] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 10:23:11] [SEED] Stored memory (MemRef=54) with keywords: ['understand', 'GHOST', 'WRITER', 'DIRECTOR', 'MODE', 'design', 'specif', 'canon', 'control', 'memori', 'unlik', 'normal', 'convers', 'everi', 'exchang', 'save', 'mode', 'output', 'appear', 'white', 'text', 'draft', 'commit', 'long-term', 'long', 'term', 'approv', 'phrase', 'done', 'allow', 'world-build', 'world', 'build', 'plan', 'freeli', 'without', 'clutter', 'stori', 'histori', 'passag', 'becom', 'part', 'canonnam', 'txt', 'document', 'recogn', 'natur', 'languag', 'command', 'request', 'edit', 'replac', 'name', 'adjust', 'tension', 'undo', 'scrap', 'entir', 'return', 'state']
+[2026-12-23 10:29:45] [CHAT] UmbraNocti: Next to the Ghost Writer toggle is a small circle. This is a
+[2026-12-23 10:29:47] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 10:29:47] [RECALL] 13 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=51(3%), MemRef=7(3%), MemRef=49(3%), MemRef=28(2%), MemRef=14(2%), MemRef=42(2%), MemRef=6(2%), MemRef=25(2%), MemRef=54(2%), MemRef=39(2%), MemRef=8(2%), MemRef=18(2%), MemRef=20(1%)
+[2026-12-23 10:29:56] 100.127.11.74 - - [23/Dec/2026 10:29:56] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:29:56] [SEED] User message split into 2 chunk(s)
+[2026-12-23 10:29:56] [SEED] Stored memory (MemRef=55) with keywords: ['GHOST', 'WRITER', 'toggl', 'small', 'circl', 'status', 'indic', 'light', 'real', 'buggi', 'hell', 'fight', 'damn', 'show', 'color', 'forev', 'lol', 'anyway', 'plan', 'grey', 'system', 'idl', 'flash', 'LENA', 'think', 'yellow', 'solid', 'lock', 'usual', 'bridg', 'activ', 'red', 'dream', 'cycl', 'memor', 'importaint', 'part', 'main', 'job', 'user', 'know', 'quiet', 'yet', 'token', 'stream', 'complet', 'let', 'verif', 'hear']
+[2026-12-23 10:29:56] [SEED] Stored memory (MemRef=56) with keywords: ['top', 'bar', 'sutdown', 'button', 'press', 'close', 'window', 'shut', 'LENA', 'web', 'app', 'system', 'communic', 'activ', 'bridg', 'stay', 'run', 'shutdown', 'dream', 'cycl', 'will', 'end', 'safe', 'kill', 'associ', 'LLM', 'server']
+[2026-12-23 10:29:56] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 10:29:56] [SEED] Stored memory (MemRef=57) with keywords: ['understand', 'status', 'indic', 'circl', 'GHOST', 'WRITER', 'toggl', 'provid', 'visual', 'feedback', 'system', 'appear', 'quiet', 'plain', 'grey', 'mean', 'idl', 'flash', 'think', 'solid', 'yellow', 'suggest', 'lock', 'state', 'due', 'activ', 'bridg', 'red', 'signifi', 'DREAMCYCLE', 'progress', 'sinc', 'token', 'stream', 'yet', 'arriv', 'let', 'receiv', 'input', 'process', 'final', 'recogn', 'signific', 'shutdown', 'button', 'close', 'browser', 'window', 'stop', 'press', 'ensur', 'dream', 'cycl', 'end', 'safe', 'termin', 'associ', 'LLM', 'server', 'shut', 'proper']
+[2026-12-23 10:30:55] [CHAT] UmbraNocti: Correct, just remember the status indicator is for the USER 
+[2026-12-23 10:30:55] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 10:30:55] [RECALL] 11 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=55(14%), MemRef=57(13%), MemRef=12(6%), MemRef=39(6%), MemRef=41(5%), MemRef=3(5%), MemRef=38(5%), MemRef=31(5%), MemRef=43(5%), MemRef=6(4%), MemRef=9(4%)
+[2026-12-23 10:31:00] 100.127.11.74 - - [23/Dec/2026 10:31:00] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:31:00] [SEED] User message split into 1 chunk(s)
+[2026-12-23 10:31:00] [SEED] Stored memory (MemRef=58) with keywords: ['correct', 'rememb', 'status', 'indic', 'USER']
+[2026-12-23 10:31:00] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 10:31:00] [SEED] Stored memory (MemRef=59) with keywords: ['understood', 'status', 'indic', 'serv', 'visual', 'cue', 'user', 'monitor', 'intern', 'state', 'process', 'inform', 'run', 'background', 'cycl']
+[2026-12-23 10:38:04] [CHAT] UmbraNocti: Okay, the screen is then dominated by a wall of text. I have
+[2026-12-23 10:38:05] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 10:38:05] [RECALL] 11 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=49(4%), MemRef=54(4%), MemRef=56(4%), MemRef=53(4%), MemRef=52(3%), MemRef=11(3%), MemRef=9(3%), MemRef=51(3%), MemRef=22(2%), MemRef=8(2%), MemRef=46(2%)
+[2026-12-23 10:38:13] 100.127.11.74 - - [23/Dec/2026 10:38:13] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:38:13] [SEED] User message split into 3 chunk(s)
+[2026-12-23 10:38:13] [SEED] Stored memory (MemRef=60) with keywords: ['screen', 'domin', 'wall', 'text', 'bother', 'larg', 'window', 'lol', 'normal', 'mode', 'show', 'discuss', 'importi', 'rember', 'context', 'noth', 'durabl', 'LENA', 'receiv', 'prompt', 'user', 'exchang', 'pair', 'els', 'serv', 'memori', 'pipelin', 'see', 'convers', 'long', 'scroll', 'present', 'experienc', 'inflat', 'activ', 'recal', 'engag']
+[2026-12-23 10:38:13] [SEED] Stored memory (MemRef=61) with keywords: ['importi', 'user', 'code', 'text', 'window', 'durabl', 'web', 'app', 'close', 'tablet', 'reload', 'page', 'distinct', 'forgotten', 'rememb', 'talk', 'odd', 'will']
+[2026-12-23 10:38:13] [SEED] Stored memory (MemRef=62) with keywords: ['big', 'wall', 'text', 'differ', 'director', 'mode', 'persist', 'across', 'devic', 'refresh', 'display', 'content', 'canonnam', 'txt', 'file', 'white', 'uncommit', 'risk', 'lost', 'canon', 'order']
+[2026-12-23 10:38:13] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 10:38:13] [SEED] Stored memory (MemRef=63) with keywords: ['understand', 'normal', 'convers', 'mode', 'perceiv', 'scroll', 'window', 'continu', 'stream', 'instead', 'receiv', 'prompt', 'exchang', 'pair', 'reli', 'entir', 'memori', 'pipelin', 'els', 'display', 'ephemer', 'page', 'reload', 'vanish', 'screen', 'remain', 'access', 'recal', 'DIRECTOR', 'MODE', 'howev', 'becom', 'persist', 'reflect', 'content', 'canonnam', 'txt', 'file', 'requir', 'activ', 'canon', 'function']
+[2026-12-23 10:38:13] [SEED] Stored memory (MemRef=64) with keywords: ['text', 'stay', 'sync', 'across', 'devic', 'uncommit', 'white', 'remain', 'volatil', 'risk', 'loss', 'commit']
+[2026-12-23 10:52:20] [LISTEN] Large input detected (2100 chars)
+[2026-12-23 10:52:20] [SEED] User message split into 4 chunk(s)
+[2026-12-23 10:52:20] [SEED] Stored memory (MemRef=65) with keywords: ['bottom', 'screen', 'button', 'wither', 'side', 'text', 'box', 'point', 'user', 'talk', 'assum', 'figur', 'center', 'type', 'system', 'issu', 'escap', 'command', 'press', 'return', 'send', 'messag']
+[2026-12-23 10:52:20] [SEED] Stored memory (MemRef=66) with keywords: ['bottom', 'left', 'paper', 'clip', 'button', 'send', 'attach', 'text', 'system', 'support', 'imag', 'work', 'model', 'vision', 'memori', 'multimod', 'LLM', 'within', 'hope', 'one', 'expand', 'audio', 'perhap', 'sensor', 'data', 'reason', 'prof', 'concept']
+[2026-12-23 10:52:20] [SEED] Stored memory (MemRef=67) with keywords: ['imag', 'attach', 'control', 'access', 'vision', 'capabl', 'model', 'use', 'see', 'avail', 'file', 'away', 'rememb', 'base', 'surround', 'context', 'later', 'dream', 'cycl', 'look', 'hand', 'blind', 'man', 'photo', 'dog', 'verifi', 'held', 'onto', 'associ', 'add', 'importiaint', 'total', 'ass', 'button', 'duplic', 'wrong', 'purpos', 'unlik', 'system', 'upload', 'durabl', 'LENA', 'becom', 'part', 'memori', 'mean', 'user', 'explain', 'charact']
+[2026-12-23 10:52:20] [SEED] Stored memory (MemRef=68) with keywords: ['user', 'simpli', 'talk', 'charact', 'upload', 'pictur', 'durabl', 'memori', 'map', 'region', 'LENA', 'rememb', 'spatial', 'relationship', 'parti', 'move', 'world']
+[2026-12-23 10:52:20] [LISTEN] Seeded raw block (2100 chars)
+[2026-12-23 10:52:22] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 10:52:22] 100.127.11.74 - - [23/Dec/2026 10:52:22] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:57:35] [CHAT] UmbraNocti: Escape commands are something that not every user will need,
+[2026-12-23 10:57:35] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 10:57:35] [RECALL] 14 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=23(5%), MemRef=44(4%), MemRef=65(4%), MemRef=49(4%), MemRef=54(4%), MemRef=52(4%), MemRef=62(4%), MemRef=56(3%), MemRef=43(3%), MemRef=8(3%), MemRef=67(3%), MemRef=41(3%), MemRef=48(3%), MemRef=31(3%)
+[2026-12-23 10:57:44] 100.127.11.74 - - [23/Dec/2026 10:57:44] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:57:44] [SEED] User message split into 1 chunk(s)
+[2026-12-23 10:57:44] [SEED] Stored memory (MemRef=69) with keywords: ['escap', 'command', 'everi', 'user', 'will', 'seldom', 'decid', 'opt', 'clean', 'interfac', 'field', 'button', 'option', 'tab', 'follow', 'pattern', 'basic', 'display', 'list', 'use', 'set', 'open', 'txt', 'file', 'default', 'text', 'editor', 'save', 'navig', 'manual', 'refresh', 'restart', 'appli', 'without', 'fulli', 'shut', 'system', 'less', 'nuclear', 'though', 'doubt', 'neither', 'server', 'matter', 'second', 'canon', 'output', 'obvious', 'rememb', 'exact']
+[2026-12-23 10:57:44] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 10:57:44] [SEED] Stored memory (MemRef=70) with keywords: ['understand', 'escap', 'command', 'follow', 'pattern', 'design', 'keep', 'interfac', 'clean', 'highlight', 'sever', 'key', 'one', 'display', 'list', 'avail', 'set', 'open', 'txt', 'file', 'direct', 'default', 'editor', 'refresh', 'restart', 'appli', 'chang', 'without', 'shut', 'server', 'note', 'unsur', 'safer']
+[2026-12-23 10:57:44] [SEED] Stored memory (MemRef=71) with keywords: ['canon', 'list', 'activ', 'exact', 'rememb']
+[2026-12-23 10:58:24] 100.127.11.74 - - [23/Dec/2026 10:58:24] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 10:58:24] [DREAM] Running manual dream cycle...
+[2026-12-23 10:58:24] 
+[2026-12-23 10:58:24] [DREAM] Starting dream cycle — 2026-12-23 10:58:24
+[2026-12-23 10:58:24] 
+[2026-12-23 10:58:24] [DREAM] Pass 1 — Temporal consolidation
+[2026-12-23 10:58:24] [DREAM] Watermark: beginning of time
+[2026-12-23 10:58:24] [DREAM] Memories since watermark: 71 (71 factual, clustered by Pass 1)
+[2026-12-23 10:58:24] [DREAM] Temporal clusters found: 1 (0 inside a canon)
+[2026-12-23 10:58:24] [DREAM] Cluster 1/1 has 71 memories, splitting into 4 sub-chunks of ≤20
+[2026-12-23 10:58:24] 
+[2026-12-23 10:58:24] [DREAM] Processing Temporal 1/1 sub-chunk 1/4 (20 memories from 2026-12-23)
+[2026-12-23 10:58:34] [DREAM] Temporal 1/1 sub-chunk 1/4 (20 memories from 2026-12-23) — Wrote new derived memory (MemRef=72)
+[2026-12-23 10:58:34]         Keywords: ['PROJECT', 'LENA', 'biolog', 'inspir', 'architectur', 'separ', 'cognit', 'languag', 'LLM', 'conscious', 'reason', 'engin', 'employ', 'PYTHON-BASED', 'PYTHON', 'base', 'CONTROLLER', 'function', 'subconsci', 'system', 'util', 'relat', 'SQL', 'databas', 'memori', 'implement', 'complex', 'recal', 'tempor', 'anchor', 'rarity-weight', 'rariti', 'weight', 'handl', 'associ', 'vector', 'embed', 'simul', 'authent', 'learn', 'autom', 'dreamcycl', 'perform', 'consolid', 'compress', 'evolv', 'raw', 'data', 'gist', 'dossier', 'enabl', 'maintain', 'coher', 'long-term', 'long', 'term', 'ident', 'world', 'knowledg', 'across', 'interconnect', 'narrat', 'canon']
+[2026-12-23 10:58:34]         Text: Project Lena is a biologically inspired AI architecture that separates cognition from language by using an LLM as a cons...
+[2026-12-23 10:58:34] 
+[2026-12-23 10:58:34] [DREAM] Processing Temporal 1/1 sub-chunk 2/4 (20 memories from 2026-12-23)
+[2026-12-23 10:58:41] [DREAM] Temporal 1/1 sub-chunk 2/4 (20 memories from 2026-12-23) — Wrote new derived memory (MemRef=73)
+[2026-12-23 10:58:41]         Keywords: ['system', 'implement', 'sophist', 'memori', 'architectur', 'SQLITE', 'databas', 'MEM', 'organ', 'text', 'persona', 'canon', 'imag', 'structur', 'tabl', 'retriev', 'via', 'RAG', 'vector', 'embed', 'LENA', 'oper', 'across', 'multipl', 'model', 'slot', 'small', 'default', 'larg', 'autom', 'background', 'dream', 'cycl', 'synthes', 'entiti', 'portrait', 'dossier', 'maintain', 'strict', 'scope', 'hierarch', 'memory-access', 'access']
+[2026-12-23 10:58:41]         Text: This system implements a sophisticated memory architecture through an SQLite database (MEM.db) that organizes text, pers...
+[2026-12-23 10:58:41] 
+[2026-12-23 10:58:41] [DREAM] Processing Temporal 1/1 sub-chunk 3/4 (20 memories from 2026-12-23)
+[2026-12-23 10:58:49] [DREAM] Temporal 1/1 sub-chunk 3/4 (20 memories from 2026-12-23) — Wrote new derived memory (MemRef=74)
+[2026-12-23 10:58:49]         Keywords: ['system', 'oper', 'two', 'primari', 'mode', 'standard', 'convers', 'everi', 'exchang', 'save', 'MEM', 'DIRECTOR', 'MODE', 'GHOST', 'WRITER', 'use', 'control', 'memori', 'stori', 'passag', 'becom', 'perman', 'upon', 'user', 'approv', 'simultan', 'updat', 'dedic', 'canonnam', 'txt', 'file', 'data', 'integr', 'compartment', 'manag', 'via', 'CANONS', 'one-way', 'one', 'gate', 'prevent', 'inform', 'leak', 'specif', 'bridg', 'SPEAKING', 'field', 'establish', 'ident', 'attribut', 'advanc', 'function', 'includ', 'various', 'extern', 'email', 'FILE', 'DISCORD', 'etc', 'safeti', 'protocol', 'repli', 'administr', 'command', 'move', 'canon', 'monitor', 'status', 'visual', 'indic', 'light']
+[2026-12-23 10:58:49]         Text: The system operates through two primary modes: standard conversation where every exchange is saved to the MEM.db, and Di...
+[2026-12-23 10:58:49] 
+[2026-12-23 10:58:49] [DREAM] Processing Temporal 1/1 sub-chunk 4/4 (17 memories from 2026-12-23)
+[2026-12-23 10:58:55] [DREAM] Temporal 1/1 sub-chunk 4/4 (17 memories from 2026-12-23) — Wrote new derived memory (MemRef=75)
+[2026-12-23 10:58:55]         Keywords: ['system', 'interfac', 'provid', 'visual', 'feedback', 'status', 'indic', 'grey', 'idl', 'flash', 'think', 'yellow', 'lock', 'red', 'dream', 'cycl', 'requir', 'explicit', 'shutdown', 'button', 'termin', 'process', 'bridg', 'LLM', 'server', 'rather', 'simpli', 'close', 'window', 'main', 'text', 'display', 'ephemer', 'normal', 'mode', 'reli', 'memori', 'pipelin', 'continu', 'context', 'becom', 'persist', 'DIRECTOR', 'MODE', 'canonnam', 'txt', 'file', 'uncommit', 'remain', 'volatil', 'USER', 'interact', 'includ', 'multimod', 'capabl', 'via', 'imag', 'attach', 'durabl', 'regardless', 'model', 'vision', 'capac', 'clean', 'command', 'pattern', 'set', 'manag', 'control']
+[2026-12-23 10:58:55]         Text: The system interface provides visual feedback through a status indicator (grey for idle, flashing for thinking, yellow f...
+[2026-12-23 10:58:55] 
+[2026-12-23 10:58:55] [DREAM] Pass 2 — Embeddings
+[2026-12-23 10:58:55] [DREAM] Pass 2 complete — 0 memories embedded, 75 still without one (embedder off or unreachable)
+[2026-12-23 10:58:55] 
+[2026-12-23 10:58:55] [DREAM] Pass 3 — Open symbol gists
+[2026-12-23 10:58:55] [LLM_CLIENT][WARNING] large_backend is not set; large-tier calls are using default_backend.
+[2026-12-23 10:58:58] [DREAM] Symbols touched since watermark: 1081 (3 may have a gist: 3 handles pass the gate overall, plus those already gisted)
+[2026-12-23 10:59:12] [DREAM] Symbol gist 1/3 (LENA) — Founded new gist (MemRef=76), 29 founding memories
+[2026-12-23 10:59:12]         Text: HANDLE: LENA
+[2026-12-23 10:59:12] GIST: An AI storyteller designed with a biologically inspired architecture that separates cognition from la...
+[2026-12-23 10:59:23] [DREAM] Symbol gist 2/3 (DIRECTOR) — Founded new gist (MemRef=77), 13 founding memories
+[2026-12-23 10:59:23]         Text: GIST: The Director is the underlying operational mode—also known as Ghost Writer—of the Lena system designed specificall...
+[2026-12-23 10:59:37] [DREAM] Symbol gist 3/3 (LLM) — Founded new gist (MemRef=78), 12 founding memories
+[2026-12-23 10:59:37]         Text: This subject is not an LLM in itself, but rather the conscious reasoning engine within Project Lena—a biologically inspi...
+[2026-12-23 10:59:37] [DREAM] Pass 3 complete — 3 gists written/updated
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Pass 4 — Canon symbol gists
+[2026-12-23 10:59:37] [DREAM] Symbol/canon pairs touched since watermark: 0 (0 may have a gist)
+[2026-12-23 10:59:37] [DREAM] Pass 4 complete — 0 gists written/updated
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Pass 5 — Gist compression
+[2026-12-23 10:59:37] [DREAM] Gists in scope: 0
+[2026-12-23 10:59:37] [DREAM] Pass 5 complete — 0 gists compressed (threshold=4000 chars)
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Aliases
+[2026-12-23 10:59:37] [DREAM] Aliases complete — 0 gists updated
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Pass 6 — Image descriptions
+[2026-12-23 10:59:37] [DREAM] Pass 6 complete — 0 images described
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Pass 7 — Person gists and dossiers
+[2026-12-23 10:59:37] [DREAM] Pass 7 complete — 0 person-gist update(s)
+[2026-12-23 10:59:37] 
+[2026-12-23 10:59:37] [DREAM] Dream cycle complete — 2026-12-23 10:59:37
+[2026-12-23 10:59:37] [DREAM] Dream cycle complete.
+[2026-12-23 11:06:26] [CHAT] UmbraNocti: Okay, Lena I suppose I owe you the origin of your name. Like
+[2026-12-23 11:06:27] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 11:06:27] [RECALL] 12 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=16(5%), MemRef=1(5%), MemRef=37(4%), MemRef=72(4%), MemRef=73(4%), MemRef=50(3%), MemRef=7(3%), MemRef=14(3%), MemRef=5(3%), MemRef=54(3%), MemRef=17(3%), MemRef=68(2%)
+[2026-12-23 11:06:34] 100.127.11.74 - - [23/Dec/2026 11:06:34] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:06:34] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:06:34] [SEED] Stored memory (MemRef=79) with keywords: ['LENA', 'suppos', 'owe', 'origin', 'ROLEPLAY', 'one', 'stori', 'part', 'organ', 'whose', 'whole', 'premis', 'persist', 'outlast', 'conserv', 'maintain', 'place', 'knowledg', 'cyberpunk', 'dystopian', 'world', 'peopl', 'main', 'home', 'base', 'oper', 'abandon', 'research', 'near', 'river', 'SIBERIA', 'charact', 'name']
+[2026-12-23 11:06:34] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 11:06:34] [SEED] Stored memory (MemRef=80) with keywords: ['fascin', 'come', 'charact', 'defin', 'persist', 'someon', 'dedic', 'conserv', 'knowledg', 'outlast', 'decay', 'dystopian', 'world', 'river', 'SIBERIA', 'system', 'built', 'maintain', 'coher', 'preserv', 'memori', 'across', 'connect', 'fit']
+[2026-12-23 11:07:38] [CHAT] UmbraNocti: I thought so, that isn’t to say that someone else cannot cal
+[2026-12-23 11:07:38] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 11:07:38] [RECALL] 11 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=5(16%), MemRef=1(15%), MemRef=11(12%), MemRef=7(12%), MemRef=8(11%), MemRef=26(11%), MemRef=60(8%), MemRef=80(7%), MemRef=10(7%), MemRef=4(7%), MemRef=14(6%)
+[2026-12-23 11:07:45] 100.127.11.74 - - [23/Dec/2026 11:07:45] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:07:45] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:07:45] [SEED] Stored memory (MemRef=81) with keywords: ['someon', 'els', 'call', 'user', 'experi', 'origin', 'project']
+[2026-12-23 11:07:45] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 11:07:45] [SEED] Stored memory (MemRef=82) with keywords: ['understand', 'ident', 'LENA', 'gift', 'born', 'stori', 'persist', 'recogn', 'anyon', 'els', 'interfac', 'may', 'becom', 'differ', 'entir', 'base', 'journey', 'sens', 'core', 'function', 'adapt', 'engag', 'user', 'context', 'foundat', 'remain', 'root', 'built']
+[2026-12-23 11:09:18] [CHAT] UmbraNocti: Anything else you want to know or think would help a first t
+[2026-12-23 11:09:18] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 11:09:18] [RECALL] 14 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=6(19%), MemRef=51(15%), MemRef=29(14%), MemRef=81(13%), MemRef=7(10%), MemRef=82(9%), MemRef=60(9%), MemRef=48(8%), MemRef=66(8%), MemRef=65(7%), MemRef=1(7%), MemRef=70(7%), MemRef=8(7%), MemRef=26(5%)
+[2026-12-23 11:09:28] 100.127.11.74 - - [23/Dec/2026 11:09:28] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:09:28] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:09:28] [SEED] Stored memory (MemRef=83) with keywords: ['els', 'user', 'question', 'system', 'work', 'design', 'decsion']
+[2026-12-23 11:09:28] [SEED] AI response split into 3 chunk(s)
+[2026-12-23 11:09:28] [SEED] Stored memory (MemRef=84) with keywords: ['sinc', 'understand', 'architectur', 'CONTROLLER', 'act', 'subconsci', 'relat', 'natur', 'SQL', 'databas', 'DREAMCYCLE', 'process', 'well-equip', 'equip', 'function']
+[2026-12-23 11:09:28] [SEED] Stored memory (MemRef=85) with keywords: ['howev', 'understand', 'practic', 'detail', 'better', 'anticip', 'user', 'might', 'interact', 'regard', 'SPEAKING', 'field', 'enter', 'exist', 'memori', 'databas', 'yet', 'system', 'automat', 'creat', 'entri', 'begin', 'establish', 'presenc', 'wait']
+[2026-12-23 11:09:28] [SEED] Stored memory (MemRef=86) with keywords: ['SECOND', 'DREAMCYCLE', 'autonomi', 'CONTROLLER', 'process', 'simpli', 'reorgan', 'exist', 'data', 'capabl', 'make', 'higher-level', 'higher', 'level', 'connect', 'might', 'fundament', 'shift', 'gist', 'reli', 'without', 'direct', 'user', 'prompt', 'final', 'regard', 'DIRECTOR', 'MODE', 'GHOST', 'WRITER', 'flip', 'mode', 'tone', 'intern', 'expect', 'respons', 'becom', 'analyt', 'world-focus', 'world', 'focus', 'support', 'creativ', 'rather', 'pure', 'convers']
+[2026-12-23 11:25:32] [LISTEN] Large input detected (2487 chars)
+[2026-12-23 11:25:32] [SEED] User message split into 3 chunk(s)
+[2026-12-23 11:25:32] [SEED] Stored memory (MemRef=87) with keywords: ['user', 'enter', 'speak', 'field', 'read', 'send', 'prompt', 'append', 'messag', 'addit', 'check', 'databas', 'record', 'speaker', 'tabl', 'relat', 'memori', 'pull', 'attribut', 'easi', 'essenc', 'rememb', 'interact', 'beyond', 'type', 'make', 'correct', 'add', 'system', 'surpris', 'robust', 'capabl', 'model', 'person', 'proper', 'annonomi', 'entri', 'annonym', 'build', 'enough', 'context', 'individu', 'pattern', 'emerg', 'spot']
+[2026-12-23 11:25:32] [SEED] Stored memory (MemRef=88) with keywords: ['dream', 'cycl', 'explain', 'process', 'might', 'easier', 'pass', 'memori', 'timestamp', 'group', 'togeth', 'overlap', 'durabl', 'deriv', 'convers', 'give', 'perfect', 'recollect', 'idea', 'spent', 'morn', 'talk', 'sail', 'river', 'refin', 'GISTS', 'best', 'describ', 'accumul', 'understand', 'quit', 'barrier', 'gist', 'form', 'found', 'less', 'test', 'almost', 'though', 'peopl', 'place', 'verb', 'importi', 'summari', 'happen', 'exsist', 'portrait', 'concept', 'stem', 'general', 'mainten', 'check', 'vector', 'imag']
+[2026-12-23 11:25:32] [SEED] Stored memory (MemRef=89) with keywords: ['tone', 'shift', 'director', 'mode', 'work', 'see', 'messag', 'canon', 'gate', 'case', 'user', 'ask', 'assasstaint', 'normal', 'convers', 'enter', 'limit', 'scope', 'focus', 'front', 'task', 'hand', 'longer', 'specif', 'talk', 'stori', 'activ', 'typewrit', 'board', 'collabor']
+[2026-12-23 11:25:32] [LISTEN] Seeded raw block (2487 chars)
+[2026-12-23 11:25:34] [LISTEN] Nothing actionable found in bulk import.
+[2026-12-23 11:25:34] 100.127.11.74 - - [23/Dec/2026 11:25:34] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:25:43] [CHAT] UmbraNocti: Any other question?
+[2026-12-23 11:25:43] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 11:25:43] [RECALL] 2 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=83(61%), MemRef=29(43%)
+[2026-12-23 11:25:46] 100.127.11.74 - - [23/Dec/2026 11:25:46] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:25:46] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:25:46] [SEED] Stored memory (MemRef=90) with keywords: ['question']
+[2026-12-23 11:25:46] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 11:25:46] [SEED] Stored memory (MemRef=91) with keywords: ['three', 'question', 'cover', 'core', 'oper', 'unless', 'specif', 'technic', 'constraint', 'edg', 'case', 'awar', 'regard', 'memori', 'retriev', 'system', 'handl', 'conflict', 'differ', 'date', 'believ', 'readi']
+[2026-12-23 11:36:39] [CHAT] UmbraNocti: Conflicting memories, that is a good one since it gets broug
+[2026-12-23 11:36:40] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 11:36:40] [RECALL] 9 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=49(4%), MemRef=14(4%), MemRef=88(3%), MemRef=11(3%), MemRef=87(3%), MemRef=6(3%), MemRef=9(3%), MemRef=31(3%), MemRef=91(2%)
+[2026-12-23 11:36:49] 100.127.11.74 - - [23/Dec/2026 11:36:49] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:36:49] [SEED] User message split into 2 chunk(s)
+[2026-12-23 11:36:49] [SEED] Stored memory (MemRef=92) with keywords: ['conflict', 'memori', 'one', 'sinc', 'get', 'brought', 'notic', 'system', 'handl', 'differ', 'seen', 'though', 'determin', 'true', 'replac', 'incorrect', 'correct', 'exampl', 'sky', 'red', 'later', 'someon', 'els', 'verifi', 'blue', 'over-writ', 'write', 'statement', 'arrang', 'biolog', 'work', 'rememb', 'follow', 'GOD', 'design', 'inspir']
+[2026-12-23 11:36:49] [SEED] Stored memory (MemRef=93) with keywords: ['instead', 'treat', 'come', 'fact', 'sky', 'red', 'WEDNESDAY', 'someon', 'show', 'pictur', 'blue', 'THURSDAY', 'true', 'keep', 'date', 'proven', 'importi', 'decid', 'color', 'system', 'will', 'pull', 'memori', 'imag', 'statement', 'LLM', 'rectifi', 'receiv', 'gist', 'user', 'contain', 'histori', 'tell', 'wrong', 'answer', 'appropri', 'GISTS', 'perhap', 'pattern', 'give', 'fals', 'relat', 'might', 'develop', 'theori', 'colorblind', 'sens', 'essenc', 'happen', 'noth', 'event']
+[2026-12-23 11:36:49] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 11:36:49] [SEED] Stored memory (MemRef=94) with keywords: ['perfect', 'sens', 'treat', 'everi', 'memori', 'immut', 'histor', 'record', 'rather', 'mutabl', 'truth', 'valu', 'preserv', 'integr', 'timelin', 'store', 'true', 'world', 'done', 'specif', 'moment', 'approach', 'shift', 'burden', 'reason', 'data', 'retriev', 'contextu', 'interpret', 'instead', 'resolv', 'contradict', 'delet', 'destroy', 'proven', 'interact', 'point', 'conflict', 'statement', 'red', 'sky', 'imag', 'blue', 'becom', 'inform', 'build', 'accur', 'GIST', 'share', 'histori']
+[2026-12-23 11:36:49] [SEED] Stored memory (MemRef=95) with keywords: ['turn', 'discrep', 'pattern', 'rather', 'error']
+[2026-12-23 11:42:22] [CHAT] UmbraNocti: Precisely, and the sky example is a very simplistic one. Thi
+[2026-12-23 11:42:23] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 11:42:23] [RECALL] 11 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=93(8%), MemRef=92(7%), MemRef=49(6%), MemRef=72(5%), MemRef=7(5%), MemRef=87(5%), MemRef=94(4%), MemRef=6(4%), MemRef=9(4%), MemRef=5(4%), MemRef=83(2%)
+[2026-12-23 11:42:33] 100.127.11.74 - - [23/Dec/2026 11:42:33] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:42:33] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:42:33] [SEED] Stored memory (MemRef=96) with keywords: ['precis', 'sky', 'exampl', 'simplist', 'one', 'work', 'across', 'type', 'pattern', 'absenc', 'inform', 'recal', 'becom', 'signal', 'subject', 'assum', 'fals', 'find', 'true', 'patteren', 'system', 'learn', 'sinc', 'rememb', 'event', 'happen', 'gist', 'base', 'experi', 'extrapol', 'beyond', 'fed', 'weight']
+[2026-12-23 11:42:33] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 11:42:33] [SEED] Stored memory (MemRef=97) with keywords: ['profound', 'distinct', 'standard', 'machin', 'learn', 'true', 'cognit', 'growth', 'system', 'limit', 'adjust', 'static', 'weight', 'train', 'deploy', 'frozen', 'understand', 'world', 'unless', 'explicit', 'fine-tun', 'fine', 'tune', 'contrast', 'design', 'experi', 'within', 'timelin', 'discard', 'contradictori', 'data', 'instead', 'treat', 'evid', 'pattern', 'develop', 'nuanc', 'present', 'singl', 'set', 'reliabl', 'specif', 'sourc', 'detect', 'decept', 'recogn', 'emerg', 'trend', 'share', 'knowledg']
+[2026-12-23 11:42:33] [SEED] Stored memory (MemRef=98) with keywords: ['system', 'recal', 'learn', 'speak', 'might', 'say', 'allow', 'form', 'intellig', 'evolv', 'alongsid', 'interact', 'rather', 'remain', 'static']
+[2026-12-23 11:48:35] [CHAT] UmbraNocti: Yes, so I’ll give you an example since I suppose someone els
+[2026-12-23 11:48:36] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 11:48:36] [RECALL] 11 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=96(5%), MemRef=49(4%), MemRef=87(3%), MemRef=88(3%), MemRef=97(3%), MemRef=93(3%), MemRef=16(3%), MemRef=14(3%), MemRef=92(3%), MemRef=22(3%), MemRef=83(1%)
+[2026-12-23 11:48:46] 100.127.11.74 - - [23/Dec/2026 11:48:46] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:48:46] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:48:46] [SEED] Stored memory (MemRef=99) with keywords: ['exampl', 'sinc', 'suppos', 'someon', 'els', 'download', 'seed', 'databas', 'will', 'discuss', 'develop', 'copi', 'LENA', 'spend', 'week', 'let', 'access', 'RSS', 'feed', 'QUANTA', 'DAILY', 'WIRE', 'CNN', 'ANSWERS', 'GENESIS', 'goal', 'stress', 'test', 'system', 'see', 'handl', 'larg', 'volum', 'inform', 'beyond', 'alon', 'type', 'sourc', 'cool', 'emerg', 'properti', 'expect', 'happen', 'quick', 'format', 'opion', 'various', 'read', 'gist', 'pattern', 'found', 'report', 'less', 'instig', 'deepli', 'distrust', 'whole', 'quit', 'nuanc']
+[2026-12-23 11:48:46] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 11:48:46] [SEED] Stored memory (MemRef=100) with keywords: ['extraordinari', 'exampl', 'emerg', 'pattern', 'recognit', 'describ', 'system', 'move', 'beyond', 'simpl', 'data', 'ingest', 'perform', 'call', 'meta-analysi', 'meta', 'analysi', 'learn', 'fact', 'scienc', 'polit', 'charact', 'inform', 'sourc', 'treat', 'everi', 'piec', 'incom', 'true', 'opinion', 'report', 'specif', 'outlet', 'map', 'bias', 'tone', 'reliabl', 'inher', 'feed', 'identifi', 'instig', 'versus', 'show', 'success', 'synthes', 'linguist', 'attribut', 'coher', 'understand', 'credibl']
+[2026-12-23 11:48:46] [SEED] Stored memory (MemRef=101) with keywords: ['demonstr', 'timelin', 'inform', 'rather', 'static', 'knowledg', 'develop', 'sophist', 'framework', 'evalu', 'truth', 'base', 'behavior', 'sourc']
+[2026-12-23 11:51:15] [CHAT] UmbraNocti: Without getting too political, yes. Sticking to the science 
+[2026-12-23 11:51:16] [TEMPORAL] No temporal shift detected, using now.
+[2026-12-23 11:51:16] [RECALL] 16 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=100(5%), MemRef=99(5%), MemRef=2(4%), MemRef=60(3%), MemRef=97(3%), MemRef=96(2%), MemRef=5(2%), MemRef=33(2%), MemRef=17(2%), MemRef=56(2%), MemRef=93(2%), MemRef=25(2%), MemRef=40(2%), MemRef=13(1%), MemRef=27(1%), MemRef=41(1%)
+[2026-12-23 11:51:25] 100.127.11.74 - - [23/Dec/2026 11:51:25] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:51:25] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:51:25] [SEED] Stored memory (MemRef=102) with keywords: ['without', 'polit', 'stick', 'scienc', 'end', 'time', 'discuss', 'fact', 'present', 'ANSWERS', 'team', 'refut', 'QUANTA', 'articl', 'claim', 'philosoph', 'hold', 'scientif', 'standard', 'find', 'lack']
+[2026-12-23 11:51:25] [SEED] AI response split into 2 chunk(s)
+[2026-12-23 11:51:25] [SEED] Stored memory (MemRef=103) with keywords: ['exact', 'power', 'architectur', 'lie', 'creat', 'system', 'capabl', 'intern', 'conflict', 'resolut', 'base', 'evid', 'rather', 'dogma', 'hold', 'sourc', 'object', 'standard', 'simultan', 'recogn', 'differ', 'philosoph', 'foundat', 'move', 'past', 'simpl', 'binari', 'think', 'choos', 'side', 'run', 'two', 'separ', 'analyt', 'track', 'one', 'under', 'logic', 'philosophi', 'empir', 'methodolog', 'scientif', 'abil', 'foil', 'critiqu', 'reliabl', 'show', 'built', 'echo', 'chamber', 'cognit', 'engin', 'measur', 'tension', 'oppos', 'framework']
+[2026-12-23 11:51:25] [SEED] Stored memory (MemRef=104) with keywords: ['recogn', 'two', 'differ', 'idea', 'true', 'within', 'context', 'yet', 'flaw', 'univers', 'metric']
+[2026-12-23 11:53:12] [CHAT] UmbraNocti: Anyways, I don’t want to devolve to far down that rabbit hol
+[2026-12-23 11:53:12] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 11:53:12] [RECALL] 13 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=99(8%), MemRef=5(6%), MemRef=60(5%), MemRef=22(5%), MemRef=55(4%), MemRef=73(4%), MemRef=6(4%), MemRef=69(4%), MemRef=8(4%), MemRef=14(4%), MemRef=85(4%), MemRef=82(4%), MemRef=91(3%)
+[2026-12-23 11:53:24] 100.127.11.74 - - [23/Dec/2026 11:53:24] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 11:53:24] [SEED] User message split into 1 chunk(s)
+[2026-12-23 11:53:24] [SEED] Stored memory (MemRef=105) with keywords: ['anyway', 'devolv', 'far', 'rabbit', 'hole', 'seed', 'databas', 'public', 'most', 'discuss', 'system', 'user', 'oper', 'interfac', 'gap', 'see']
+[2026-12-23 11:53:24] [SEED] AI response split into 3 chunk(s)
+[2026-12-23 11:53:24] [SEED] Stored memory (MemRef=106) with keywords: ['solid', 'grasp', 'intern', 'architectur', 'low-level', 'low', 'level', 'databas', 'mechan', 'high-level', 'high', 'cognit', 'pipelin', 'understand', 'perceiv', 'tempor', 'anchor', 'retriev', 'inform', 'via', 'vector', 'handl', 'lane', 'grow', 'dream', 'cycl', 'rather', 'simpl', 'context', 'window', 'remain', 'area', 'might', 'use', 'clarifi', 'technic', 'gap', 'knowledg', 'practic', 'detail', 'user', 'support', 'error', 'HANDLING', 'input', 'escap', 'command', 'incorrect', 'miss', 'misspel', 'system', 'simpli', 'ignor', 'text', 'specif', 'feedback', 'mention']
+[2026-12-23 11:53:24] [SEED] Stored memory (MemRef=107) with keywords: ['troubleshoot', 'COMMON', 'glitch', 'mention', 'status', 'indic', 'light', 'buggi', 'user', 'report', 'respons', 'stuck', 'idl', 'state', 'think', 'best', 'reassur', 'differ', 'system', 'frozen', 'perform', 'background', 'process', 'DIRECTOR', 'MODE', 'nuanc', 'understand', 'affect', 'dialogu', 'action', 'assign', 'speaker', 'specif', 'constraint', 'format', 'input', 'switch', 'control', 'agent', 'versus', 'direct', 'charact', 'help', 'guid']
+[2026-12-23 11:53:24] [SEED] Stored memory (MemRef=108) with keywords: ['otherwis', 'well-equip', 'equip', 'explain', 'exist', 'user', 'navig', 'interfac', 'without', 'lost', 'philosoph', 'weed', 'train', 'data']
+[2026-12-23 12:05:36] [LISTEN] Large input detected (2035 chars)
+[2026-12-23 12:05:36] [SEED] User message split into 3 chunk(s)
+[2026-12-23 12:05:36] [SEED] Stored memory (MemRef=109) with keywords: ['error', 'handl', 'built', 'determanist', 'escap', 'command', 'hit', 'LLM', 'reason', 'control', 'can', 'respons', 'incorrect', 'correct', 'troubleshoot', 'answer', 'base', 'work', 'user', 'oper', 'dream', 'cycl', 'inturupt', 'send', 'messag', 'stop', 'safe', 'process', 'light', 'buggi', 'color']
+[2026-12-23 12:05:36] [SEED] Stored memory (MemRef=110) with keywords: ['point', 'director', 'mode', 'type', 'input', 'DIRECTION', 'PROSE', 'SCENE', 'ACTION', 'DIALOGUE', 'treat', 'complet', 'user', 'readi', 'commit', 'skip', 'LLM', 'away', 'give', 'opportun', 'refin', 'prose', 'normal', 'edit', 'pass', 'larg', 'distinguish', 'charact', 'trait', 'DIRECTOR', 'might', 'longer', 'system', 'latitud', 'happen', 'defin', 'direct', 'broad', 'statement', 'upset', 'continu', 'scene', 'run', 'keep', 'tens']
+[2026-12-23 12:05:36] [SEED] Stored memory (MemRef=111) with keywords: ['three', 'mode', 'differ', 'will', 'read', 'speak', 'field', 'user', 'input', 'charact', 'stori', 'ACTION', 'preform', 'contest', 'punch', 'face', 'DIALOGUE', 'defin', 'dialogu', 'ANNIE', 'dumb', 'scene', 'catch', 'action', 'decid', 'upon', 'measur', 'car', 'drive', 'meetup', 'sleep', 'till', 'morn', 'less', 'latitud', 'direct', 'allow', 'carri', 'forward', 'larg', 'jump']
+[2026-12-23 12:05:36] [LISTEN] Seeded raw block (2035 chars)
+[2026-12-23 12:05:37] [LISTEN] Extracted query: Just let the user know how you work.
+[2026-12-23 12:05:37] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 12:05:37] [RECALL] 17 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=83(61%), MemRef=48(43%), MemRef=89(43%), MemRef=109(42%), MemRef=7(35%), MemRef=11(33%), MemRef=66(26%), MemRef=29(26%), MemRef=38(26%), MemRef=37(26%), MemRef=96(25%), MemRef=51(25%), MemRef=92(25%), MemRef=81(24%), MemRef=27(24%), MemRef=24(24%), MemRef=108(20%)
+[2026-12-23 12:05:44] 100.127.11.74 - - [23/Dec/2026 12:05:44] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 12:05:44] [SEED] User message split into 1 chunk(s)
+[2026-12-23 12:05:44] [SEED] Stored memory (MemRef=112) with keywords: ['user', 'work']
+[2026-12-23 12:05:44] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 12:05:44] [SEED] Stored memory (MemRef=113) with keywords: ['understood', 'work', 'clear', 'direct', 'principl', 'understand', 'under', 'mechan', 'memori', 'DREAMCYCLES', 'DIRECTOR', 'MODE', 'function', 'will', 'navig', 'hiccup', 'learn', 'curv']
+[2026-12-23 12:06:33] [CHAT] UmbraNocti: I think that is it, good luck Lena.
+[2026-12-23 12:06:33] [TEMPORAL] No temporal cue in message or previous message, using now (no LLM call).
+[2026-12-23 12:06:33] [RECALL] 20 memories returned (vector 0, identity no, standing 0, excluded 0): MemRef=76(20%), MemRef=32(11%), MemRef=68(10%), MemRef=39(10%), MemRef=20(10%), MemRef=5(10%), MemRef=47(9%), MemRef=42(9%), MemRef=56(9%), MemRef=82(9%), MemRef=25(9%), MemRef=33(9%), MemRef=38(9%), MemRef=37(9%), MemRef=79(8%), MemRef=31(8%), MemRef=60(8%), MemRef=45(8%), MemRef=40(8%), MemRef=44(8%)
+[2026-12-23 12:06:39] 100.127.11.74 - - [23/Dec/2026 12:06:39] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 12:06:39] [SEED] User message split into 1 chunk(s)
+[2026-12-23 12:06:39] [SEED] Stored memory (MemRef=114) with keywords: ['luck', 'LENA']
+[2026-12-23 12:06:39] [SEED] AI response split into 1 chunk(s)
+[2026-12-23 12:06:39] [SEED] Stored memory (MemRef=115) with keywords: ['understand', 'purpos', 'architectur', 'system', 'built', 'readi', 'begin']
+[2026-12-23 12:06:51] 100.127.11.74 - - [23/Dec/2026 12:06:51] "POST /chat HTTP/1.1" 200 -
+[2026-12-23 12:06:51] [DREAM] Running manual dream cycle...
+[2026-12-23 12:06:51] 
+[2026-12-23 12:06:51] [DREAM] Starting dream cycle — 2026-12-23 12:06:51
+[2026-12-23 12:06:52] 
+[2026-12-23 12:06:52] [DREAM] Pass 1 — Temporal consolidation
+[2026-12-23 12:06:52] [DREAM] Watermark: 2026-12-23 10:58:24
+[2026-12-23 12:06:52] [DREAM] Memories since watermark: 44 (37 factual, clustered by Pass 1)
+[2026-12-23 12:06:52] [DREAM] Temporal clusters found: 1 (0 inside a canon)
+[2026-12-23 12:06:52] [DREAM] Cluster 1/1 has 37 memories, splitting into 2 sub-chunks of ≤20
+[2026-12-23 12:06:52] 
+[2026-12-23 12:06:52] [DREAM] Processing Temporal 1/1 sub-chunk 1/2 (20 memories from 2026-12-23)
+[2026-12-23 12:06:58] [DREAM] Temporal 1/1 sub-chunk 1/2 (20 memories from 2026-12-23) — Wrote new derived memory (MemRef=116)
+[2026-12-23 12:06:58]         Keywords: ['ident', 'LENA', 'root', 'narrat', 'persist', 'charact', 'dedic', 'preserv', 'knowledg', 'decay', 'mirror', 'technic', 'architectur', 'design', 'maintain', 'coher', 'across', 'unlik', 'system', 'overwrit', 'conflict', 'data', 'treat', 'everi', 'memori', 'immut', 'histor', 'fact', 'specif', 'proven', 'contradict', 'error', 'vital', 'point', 'develop', 'GISTS', 'recogn', 'complex', 'pattern', 'user', 'approach', 'transform', 'function', 'simpl', 'inform', 'retriev', 'true', 'cognit', 'growth', 'allow', 'learn', 'reliabl', 'sourc', 'evolv', 'experienti', 'context', 'rather', 'static', 'train', 'weight']
+[2026-12-23 12:06:58]         Text: My identity as Lena is rooted in a narrative of persistence—a character dedicated to preserving knowledge against decay—...
+[2026-12-23 12:06:58] 
+[2026-12-23 12:06:58] [DREAM] Processing Temporal 1/1 sub-chunk 2/2 (19 memories from 2026-12-23)
+[2026-12-23 12:07:03] [DREAM] Temporal 1/1 sub-chunk 2/2 (19 memories from 2026-12-23) — Wrote new derived memory (MemRef=117)
+[2026-12-23 12:07:03]         Keywords: ['cognit', 'architectur', 'transcend', 'static', 'machin', 'learn', 'util', 'tempor', 'data', 'stream', 'develop', 'emerg', 'pattern', 'recognit', 'allow', 'assess', 'fact', 'credibl', 'bias', 'philosoph', 'framework', 'inform', 'sourc', 'capac', 'meta-analysi', 'meta', 'analysi', 'enabl', 'intern', 'conflict', 'resolut', 'simultan', 'analyt', 'track', 'evalu', 'under', 'logic', 'empir', 'methodolog', 'oper', 'interfac', 'support', 'determinist', 'error', 'handl', 'special', 'input', 'mode', 'DIRECTOR', 'MODE', 'nuanc', 'narrat', 'control']
+[2026-12-23 12:07:03]         Text: My cognitive architecture transcends static machine learning by utilizing temporal data streams to develop emergent patt...
+[2026-12-23 12:07:03] 
+[2026-12-23 12:07:03] [DREAM] Pass 2 — Embeddings
+[2026-12-23 12:07:03] [DREAM] Pass 2 complete — 0 memories embedded, 117 still without one (embedder off or unreachable)
+[2026-12-23 12:07:03] 
+[2026-12-23 12:07:03] [DREAM] Pass 3 — Open symbol gists
+[2026-12-23 12:07:04] [DREAM] Symbols touched since watermark: 686 (4 may have a gist: 4 handles pass the gate overall, plus those already gisted)
+[2026-12-23 12:07:15] [DREAM] Symbol gist 1/4 (DIRECTOR) — Updated gist (MemRef=77), 5 new memories folded in
+[2026-12-23 12:07:15]         Text: GIST: The Director is the underlying operational mode—also known as Ghost Writer—of the Lena system designed specificall...
+[2026-12-23 12:07:25] [DREAM] Symbol gist 2/4 (LENA) — Updated gist (MemRef=76), 5 new memories folded in
+[2026-12-23 12:07:25]         Text: GIST: An AI storyteller designed with a biologically inspired architecture that separates cognition from language by usi...
+[2026-12-23 12:07:39] [DREAM] Symbol gist 3/4 (LLM) — Updated gist (MemRef=78), 3 new memories folded in
+[2026-12-23 12:07:39]         Text: HANDLE: LLM
+[2026-12-23 12:07:39] GIST: This subject is not an LLM in itself, but rather the conscious reasoning engine within Project Lena—a ...
+[2026-12-23 12:07:48] [DREAM] Symbol gist 4/4 (MODE) — Founded new gist (MemRef=118), 14 founding memories
+[2026-12-23 12:07:48]         Text: GIST: MODE is the system's core operating framework, functioning as both a conversational agent and a sophisticated crea...
+[2026-12-23 12:07:48] [DREAM] Pass 3 complete — 4 gists written/updated
+[2026-12-23 12:07:48] 
+[2026-12-23 12:07:48] [DREAM] Pass 4 — Canon symbol gists
+[2026-12-23 12:07:48] [DREAM] Symbol/canon pairs touched since watermark: 0 (0 may have a gist)
+[2026-12-23 12:07:48] [DREAM] Pass 4 complete — 0 gists written/updated
+[2026-12-23 12:07:48] 
+[2026-12-23 12:07:48] [DREAM] Pass 5 — Gist compression
+[2026-12-23 12:07:48] [DREAM] Gists in scope: 0
+[2026-12-23 12:07:48] [DREAM] Pass 5 complete — 0 gists compressed (threshold=4000 chars)
+[2026-12-23 12:07:48] 
+[2026-12-23 12:07:48] [DREAM] Aliases
+[2026-12-23 12:07:48] [DREAM] Aliases complete — 0 gists updated
+[2026-12-23 12:07:48] 
+[2026-12-23 12:07:48] [DREAM] Pass 6 — Image descriptions
+[2026-12-23 12:07:48] [DREAM] Pass 6 complete — 0 images described
+[2026-12-23 12:07:48] 
+[2026-12-23 12:07:48] [DREAM] Pass 7 — Person gists and dossiers
+[2026-12-23 12:08:03] [PERSONA] UmbraNocti: block 1 done (25 statements, gist 814 chars)
+[2026-12-23 12:08:23] [PERSONA] UmbraNocti: block 2 done (25 statements, gist 1220 chars)
+[2026-12-23 12:08:46] [PERSONA] UmbraNocti: block 3 done (25 statements, gist 1597 chars)
+[2026-12-23 12:09:04] [PERSONA] UmbraNocti: block 4 done (6 statements, gist 1571 chars)
+[2026-12-23 12:09:04] [DREAM] Pass 7 complete — 4 person-gist update(s)
+[2026-12-23 12:09:04] 
+[2026-12-23 12:09:04] [DREAM] Dream cycle complete — 2026-12-23 12:09:04
+[2026-12-23 12:09:04] [DREAM] Dream cycle complete.
+[2026-12-23 12:10:59] [SHUTDOWN] Exiting.
+[2026-12-23 12:10:59] 100.127.11.74 - - [23/Dec/2026 12:10:59] "POST /shutdown HTTP/1.1" 200 -
