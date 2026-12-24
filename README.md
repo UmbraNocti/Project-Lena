@@ -32,7 +32,7 @@ She does it without a giant model or a giant context window. A deterministic con
 * She's usable the minute a story is imported (on par with RAG), and passes RAG within the first hour of dreaming.
 * Recall takes about a quarter of a second, with zero LLM calls.
 
-How the test was set up, and what each system got: **[docs/BENCHMARK.html](docs/Benchmark.html)**.
+How the test was set up, and what each system got: **[docs/BENCHMARK.html](docs/BENCHMARK.PDF)**.
 
 ## Quick start
 
