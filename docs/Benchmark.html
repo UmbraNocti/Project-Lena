@@ -1,0 +1,333 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lena Story Benchmark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: one reading column for the argument, widening for charts and the side-by-side excerpts. River blue for Lena, slate for the baselines. */
+:root {
+  --paper: #f6f7f8;
+  --ink: #1b2430;
+  --muted: #5b6676;
+  --rule: #d5dbe2;
+  --panel: #ffffff;
+  --lena: #0f6e8c;
+  --lena-soft: #d6ecf2;
+  --lena2: #7fb5c6;
+  --rag: #8a6d3b;
+  --cards: #9aa3ad;
+  --warn: #9b4a2f;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #11161c; --ink: #e4e9ee; --muted: #9aa6b4; --rule: #2a333e; --panel: #182029;
+  --lena: #4fb6d6; --lena-soft: #16323d; --lena2: #2f6f84; --rag: #c9a669; --cards: #6c7784; --warn: #e08a6b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #11161c; --ink: #e4e9ee; --muted: #9aa6b4; --rule: #2a333e; --panel: #182029;
+  --lena: #4fb6d6; --lena-soft: #16323d; --lena2: #2f6f84; --rag: #c9a669; --cards: #6c7784; --warn: #e08a6b; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.62 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 72px;
+}
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 56px; }
+.col { max-width: 680px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+section { display: grid; gap: 18px; }
+.eyebrow { font-family: var(--display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lena); }
+.lede { font-size: 1.15rem; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+a { color: var(--lena); }
+
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 12px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--display); font-size: 0.85rem; color: var(--muted); padding-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-family: var(--display); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr.lena td { color: var(--lena); font-weight: 700; }
+
+.systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.system { border-top: 4px solid var(--c); background: var(--panel); padding: 18px; display: grid; gap: 10px; align-content: start; border-radius: 0 0 6px 6px; }
+.system ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.93rem; }
+.system h3 { color: var(--c); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.facts div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
+.facts b { font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 0.88rem; color: var(--muted); }
+
+.excerpts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.excerpt { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.excerpt.lena { border-color: var(--lena); }
+.excerpt header { font-family: var(--display); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.excerpt.lena header { color: var(--lena); }
+.excerpt blockquote { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+.excerpt blockquote p + p { margin-top: 0.7em; }
+.excerpt .note { font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+.excerpt .note b { color: var(--ink); font-weight: 600; }
+.prompt { font-style: italic; border-left: 3px solid var(--lena); padding-left: 14px; color: var(--muted); }
+
+.callout { background: var(--lena-soft); border-radius: 6px; padding: 18px 20px; display: grid; gap: 8px; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; }
+@media (max-width: 520px) { body { font-size: 16px; padding-block: 28px 48px; } main { gap: 44px; } }
+</style>
+
+<main>
+
+<section class="col">
+  <div class="eyebrow">Benchmark · October 2026</div>
+  <h1>Lena remembers the story itself</h1>
+  <p class="lede">Lena is a local storyteller and companion with long-term memory. There are no lorebooks or story cards to maintain. She keeps every passage, links it by the names and words it contains, and between sessions she "dreams" the story into short portraits of its people, places and ideas.</p>
+  <p>We tested her against two well-built alternatives on 95 questions about two long stories, using the same two local models for every system. With the larger model she scored <b class="num">87.5</b> out of 95, against <b class="num">75</b> for a standard retrieval setup and <b class="num">45.5</b> for story cards. With the small model she scored <b class="num">79.5</b>, which is more than the retrieval setup managed with the large one.</p>
+</section>
+
+<section>
+  <div class="chart" role="img" aria-label="Scores out of 95. Gemma 4 26B: Lena 87.5, RAG 75, story cards 45.5. Gemma 4 E4B: Lena 79.5, RAG 66.5, story cards 38.5.">
+    <svg id="scores" viewBox="0 0 760 250"></svg>
+    <div class="legend"><span style="--c: var(--lena)">Lena</span><span style="--c: var(--rag)">Retrieval (RAG)</span><span style="--c: var(--cards)">Story cards</span></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>System</th><th>Model</th><th>Facts (67)</th><th>Current state (15)</th><th>Inference (13)</th><th>Total (95)</th></tr></thead>
+      <tbody>
+        <tr class="lena"><td>Lena</td><td>26B</td><td>62</td><td>14</td><td>11.5</td><td>87.5</td></tr>
+        <tr><td>RAG</td><td>26B</td><td>53</td><td>13.5</td><td>8.5</td><td>75</td></tr>
+        <tr><td>Story cards</td><td>26B</td><td>32</td><td>9</td><td>4.5</td><td>45.5</td></tr>
+        <tr class="lena"><td>Lena</td><td>E4B</td><td>57.5</td><td>12</td><td>10</td><td>79.5</td></tr>
+        <tr><td>RAG</td><td>E4B</td><td>49</td><td>11.5</td><td>6</td><td>66.5</td></tr>
+        <tr><td>Story cards</td><td>E4B</td><td>27.5</td><td>9</td><td>2</td><td>38.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="col">
+  <h2>The test</h2>
+  <p>The corpus is two roleplay stories written with an AI narrator. It is not edited prose. Turns alternate between narrator and player, out-of-character notes are mixed in, characters go by several names, and there are typos and retcons. That is the kind of text Lena is meant for.</p>
+  <div class="facts">
+    <div><b>512,000</b><span>words in total</span></div>
+    <div><b>453,000</b><span><i>The Hound</i>, about the length of <i>The Lord of the Rings</i></span></div>
+    <div><b>59,000</b><span><i>Rebuilding Legacy</i></span></div>
+    <div><b>95</b><span>questions, plus long-form writing tasks</span></div>
+  </div>
+  <ul class="plain">
+    <li><b>Facts (67):</b> specific details from anywhere in the story, often early on. "What fake identities did the forger give them?"</li>
+    <li><b>Current state (15):</b> things that changed, where only the latest version is right. "Where does the crew live at the end?"</li>
+    <li><b>Inference (13):</b> questions that need the whole arc. "How did Marlowe's relationship with Annie change over time?"</li>
+  </ul>
+  <p>Facts and current-state answers were scored against answer patterns, and every miss was checked by hand for correct answers worded differently. Inference answers were graded by hand. Partial answers got half credit.</p>
+</section>
+
+<section>
+  <div class="col"><h2>Three systems, set up fairly</h2></div>
+  <div class="systems">
+    <div class="system" style="--c: var(--lena)">
+      <h3>Lena</h3>
+      <ul>
+        <li>Every story turn is a memory, tagged with its names and word stems.</li>
+        <li>Recall walks those tags and adds vector search, with no model calls. It returns a block of up to 10,000 characters.</li>
+        <li>Background dreaming adds summaries of stretches of time and a portrait of each recurring subject.</li>
+        <li>Answers use Lena's own system prompt.</li>
+      </ul>
+    </div>
+    <div class="system" style="--c: var(--rag)">
+      <h3>Retrieval (RAG)</h3>
+      <ul>
+        <li>The same story passages, embedded with the same model Lena uses (nomic-embed-text v1.5).</li>
+        <li>The question is embedded, and the closest passages fill the same 10,000 characters.</li>
+        <li>A standard "answer from this context" prompt.</li>
+      </ul>
+    </div>
+    <div class="system" style="--c: var(--cards)">
+      <h3>Story cards</h3>
+      <ul>
+        <li>125 cards (characters, places, factions, events) written by the 26B from passages across both stories, the work of a diligent user keeping a lorebook current.</li>
+        <li>A card is included when one of its keywords appears in the question or the recent story, up to 6,000 characters.</li>
+        <li>The most recent 16,000 characters of the story are always included, so this system saw the most text.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="col muted small">All three ran on the same models with the same answer settings: up to 400 tokens, temperature 0.2, thinking off. The RAG and story-card runs were made a few days before Lena's final run, on the same corpus and the same questions, and they don't depend on anything Lena builds.</p>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Usable from the first minute</h2>
+    <p>Dreaming is not a setup step. Lena answers from the raw story right after import, and every dream makes her better. The chart shows the 82 automatically graded questions (facts and current state) at each point of the first dream over both stories, averaged over three runs. The times are the model's inference time on one GPU up to that stage, from an earlier and slower version of the dream process.</p>
+  </div>
+  <div class="chart" role="img" aria-label="Score out of 82 by dream stage. 26B: 64.7 at import, 69.7 after 0.7 hours of inference, 70.0 at 2.3 hours, 70.3 at 8.5 hours, 72.7 at 14.7 hours and after compression at about 15 hours. E4B: 60.0, 66.3, 64.7, 63.3, 67.7, 65.3. RAG for reference: 65 with the 26B, 58 with the E4B.">
+    <svg id="curve" viewBox="0 0 760 330"></svg>
+    <div class="legend"><span style="--c: var(--lena)">Lena, 26B</span><span style="--c: var(--lena2)">Lena, E4B</span><span style="--c: var(--rag)">RAG, same 82 questions</span></div>
+  </div>
+  <div class="col callout">
+    <p><b>Right after import</b>, Lena already matches the retrieval setup. <b>Within the first hour</b>, when the time summaries are done, she passes it on both models. The character portraits add the rest.</p>
+    <p class="small">This chart uses automatic grading only, so its numbers are lower than the hand-checked totals above. The two last points differ only by compression of long portraits. That step leaves the 26B unchanged and costs the E4B about two points, which is within run-to-run variation.</p>
+  </div>
+  <div class="col">
+    <ul class="plain">
+      <li><b>Dreaming runs on its own.</b> It starts after a set idle time (30 minutes by default), once enough new memories have arrived. The idle time is adjustable, and automatic dreaming can be turned off.</li>
+      <li><b>It never blocks you.</b> Send a message and Lena finishes the one step in progress, then answers. The next idle stretch picks up where the last one stopped.</li>
+      <li><b>A big import dreams in an afternoon or overnight.</b> With the current dream process, <i>The Hound</i> alone (453,000 words) imported in about 5 minutes, embeddings included, and dreamed in about 4 hours of wall-clock time, producing 302 temporal summaries and 132 gists.</li>
+      <li><b>In everyday use you barely notice it.</b> A dream is about 7 to 20 model calls and finishes within 5 minutes.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>Without the embedding model</h3>
+    <p>Lena uses vector search, but it is not what carries her. We ran the same 95 questions with the embedding model switched off, so she could only follow the names and words that link her memories, plus her dream portraits. Scores out of 95, graded the same way as the main table.</p>
+  </div>
+  <div class="tablewrap col">
+    <table>
+      <thead><tr><th>System</th><th>26B</th><th>E4B</th></tr></thead>
+      <tbody>
+        <tr class="lena"><td>Lena, fully dreamed</td><td>87.5</td><td>79.5</td></tr>
+        <tr class="lena"><td>Lena, fully dreamed, no embeddings</td><td>85</td><td>78</td></tr>
+        <tr><td>Lena, just imported, no embeddings</td><td>73.5</td><td>55.5</td></tr>
+        <tr><td>RAG</td><td>75</td><td>66.5</td></tr>
+        <tr><td>Story cards</td><td>45.5</td><td>38.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">Fully dreamed, she loses almost nothing without embeddings and still beats the RAG setup on both models. Fresh from import with no embeddings, she is close to RAG with the 26B and well ahead of story cards on both. Recall without embeddings takes a median of 0.14 seconds.</p>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Writing the next scene</h2>
+    <p>The same request went to each system, with each system's own context: Lena's recall and the recent story, or the cards and the recent story. Short excerpts from the middle of each scene are below.</p>
+    <p class="prompt">"Continue the story, picking up the scene a week later back at the compound, with Volkova discussing a pending move for the clan to some land that will be given to them along the Lena River."</p>
+  </div>
+  <div class="excerpts">
+    <article class="excerpt">
+      <header>Story cards · 26B</header>
+      <blockquote>
+        <p>"The transition cannot be permanent," Volkova says, her voice cutting through the low murmur of the room. "The Zarya Complex is a fortress, but it is also a cage. Aegis will eventually realize that the resources being diverted here aren't just lost—they're being repurposed."</p>
+        <p>"It offers natural defenses, isolation, and most importantly, a way to move the clan away from the eyes of the Aegis satellites. We can establish a permanent settlement there. A true sovereign territory."</p>
+      </blockquote>
+      <p class="note">A capable scene built from the cards: Volkova, the complex and the Guardian title are right. It stays at the level of the cards, with no thread from the recent story.</p>
+    </article>
+    <article class="excerpt lena">
+      <header>Lena · 26B</header>
+      <blockquote>
+        <p>Greta sat at the long wooden table, her posture upright, though the fatigue that had been a mere whisper a week ago had settled into a persistent, heavy ache in her bones. She moved with a careful deliberation, her movements slightly slower, her usual predatory grace tempered by a strange, inward-focused caution. She hadn't told anyone—not even you, though the bond between you had become a sanctuary of unspoken tenderness and shared, protective warmth.</p>
+        <p>Greta reached out, her hand resting momentarily on her stomach beneath the table, a gesture so subtle it would have been lost on anyone but you. Through the bond, she sent you a flicker of something intense and primal: a fierce, territorial hunger. The idea of a permanent home, a true den, was no longer just a strategic necessity; it was a biological imperative.</p>
+      </blockquote>
+      <p class="note"><b>Drawn from memory:</b> Greta's pregnancy is still a secret at this point in the story, and the shared bond and the "den" are hers and Marlowe's. None of this was in the request. It came from her portrait and the recalled scenes.</p>
+    </article>
+    <article class="excerpt lena">
+      <header>Lena · E4B (the small model)</header>
+      <blockquote>
+        <p>"The Lena River," she repeated, her eyes fixed on the blue line. "It flows from the mountains. It has deep currents. If we are moving that far, we need more than just resources. We need time to settle. And we need to know the local fauna. The predators."</p>
+        <p>She looked at you, a subtle, almost imperceptible shift in her expression—a blend of concern and a deep, underlying maternal protectiveness.</p>
+      </blockquote>
+      <p class="note"><b>Drawn from memory:</b> Greta thinks like the fox she is and carries the same protectiveness. <b>One slip:</b> this version seats Markov at the meeting, though by this point in the story he is held in the brig.</p>
+    </article>
+  </div>
+</section>
+
+<section class="col">
+  <h2>What it ran on</h2>
+  <div class="facts">
+    <div><b>Tesla P100</b><span>16 GB, for Gemma 4 26B-A4B (Q4_0)</span></div>
+    <div><b>GTX 1070</b><span>8 GB, for Gemma 4 E4B (Q4_K_M)</span></div>
+    <div><b>0.26 s</b><span>median recall time per question</span></div>
+    <div><b>0</b><span>model calls during recall</span></div>
+  </div>
+  <p>All the model work happens in the dream, in the background. In the earlier run charted above, the first dream over both stories took about 15 hours of inference on the P100: under an hour for the time summaries, then the portraits of 215 subjects, largest first. The current process is much faster. Times from the earlier run are inference time. Both models are community "uncensored" variants of Google's Gemma 4, which the stories' content needs. Every system used the same two models.</p>
+</section>
+
+<section class="col">
+  <h2>Limits of this test</h2>
+  <ul class="plain">
+    <li>One corpus: two stories by one author, both written as roleplay.</li>
+    <li>One grader. The scoring rules are written down and were applied the same way to all three systems, but grading by hand is the softest part of any test like this.</li>
+    <li>The main table is a single run per system. The dreaming curve averages three runs per stage, which shows the run-to-run spread is about two points out of 82.</li>
+    <li>Lena still misses some early specifics, such as a price or a password mentioned once, when the question shares few words with the passage.</li>
+  </ul>
+</section>
+
+<footer>Lena is open source under the AGPL-3.0. The stories are the author's own and are quoted here only in short excerpts.</footer>
+</main>
+
+<script>
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+
+  function scores() {
+    const svg = document.getElementById("scores"); svg.innerHTML = "";
+    const rows = [["Gemma 4 26B", [87.5, 75, 45.5]], ["Gemma 4 E4B", [79.5, 66.5, 38.5]]];
+    const colors = [css("--lena"), css("--rag"), css("--cards")];
+    const x0 = 120, x1 = 730, scale = v => x0 + (x1 - x0) * v / 95, barH = 20, gap = 6;
+    [0, 25, 50, 75, 95].forEach(t => {
+      el("line", { x1: scale(t), x2: scale(t), y1: 10, y2: 222, stroke: css("--rule"), "stroke-width": 1 }, svg);
+      el("text", { x: scale(t), y: 242, "text-anchor": "middle", fill: css("--muted"), "font-size": 12, "font-family": "Archivo, sans-serif" }, svg, t);
+    });
+    rows.forEach(([label, vals], g) => {
+      const top = 20 + g * 104;
+      el("text", { x: 0, y: top + 40, fill: css("--ink"), "font-size": 14, "font-weight": 600, "font-family": "Archivo, sans-serif" }, svg, label);
+      vals.forEach((v, i) => {
+        const y = top + i * (barH + gap);
+        el("rect", { x: x0, y, width: scale(v) - x0, height: barH, fill: colors[i], rx: 2 }, svg);
+        el("text", { x: scale(v) - 6, y: y + 14.5, "text-anchor": "end", fill: css("--panel"), "font-size": 12.5, "font-weight": 700, "font-family": "Archivo, sans-serif" }, svg, v);
+      });
+    });
+  }
+
+  function curve() {
+    const svg = document.getElementById("curve"); svg.innerHTML = "";
+    const stages = [["Imported", "0 h"], ["Time summaries", "0.7 h"], ["First portrait", "2.3 h"], ["Main cast", "8.5 h"], ["All 215 portraits", "14.7 h"], ["Compressed", "15 h"]];
+    const big = [64.7, 69.7, 70.0, 70.3, 72.7, 72.7], small = [60.0, 66.3, 64.7, 63.3, 67.7, 65.3];
+    const ragBig = 65, ragSmall = 58;
+    const x0 = 60, x1 = 720, y0 = 250, y1 = 20, lo = 55, hi = 75;
+    const X = i => x0 + (x1 - x0) * i / (stages.length - 1), Y = v => y0 - (y0 - y1) * (v - lo) / (hi - lo);
+    [55, 60, 65, 70, 75].forEach(t => {
+      el("line", { x1: x0, x2: x1, y1: Y(t), y2: Y(t), stroke: css("--rule"), "stroke-width": 1 }, svg);
+      el("text", { x: x0 - 10, y: Y(t) + 4, "text-anchor": "end", fill: css("--muted"), "font-size": 12, "font-family": "Archivo, sans-serif" }, svg, t);
+    });
+    const smallColor = css("--lena2");
+    [[ragBig, "RAG 26B"], [ragSmall, "RAG E4B"]].forEach(([v, t]) => {
+      el("line", { x1: x0, x2: x1, y1: Y(v), y2: Y(v), stroke: css("--rag"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+      el("text", { x: x1, y: Y(v) - 6, "text-anchor": "end", fill: css("--rag"), "font-size": 11.5, "font-family": "Archivo, sans-serif" }, svg, t + " · " + v);
+    });
+    [[small, smallColor, 1], [big, css("--lena"), -1]].forEach(([vals, color, dir]) => {
+      el("polyline", { points: vals.map((v, i) => X(i) + "," + Y(v)).join(" "), fill: "none", stroke: color, "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      vals.forEach((v, i) => {
+        el("circle", { cx: X(i), cy: Y(v), r: 4.5, fill: color, stroke: css("--panel"), "stroke-width": 1.5 }, svg);
+        el("text", { x: X(i), y: Y(v) + (dir < 0 ? -11 : 20), "text-anchor": "middle", fill: css("--ink"), "font-size": 12, "font-weight": 600, "font-family": "Archivo, sans-serif" }, svg, v.toFixed(1));
+      });
+    });
+    stages.forEach(([name, h], i) => {
+      el("text", { x: X(i), y: y0 + 26, "text-anchor": "middle", fill: css("--ink"), "font-size": 12, "font-weight": 600, "font-family": "Archivo, sans-serif" }, svg, name);
+      el("text", { x: X(i), y: y0 + 43, "text-anchor": "middle", fill: css("--muted"), "font-size": 12, "font-family": "Archivo, sans-serif" }, svg, h);
+    });
+  }
+
+  function draw() { scores(); curve(); }
+  draw();
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); } catch (e) {}
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+
+
+</body></html>
